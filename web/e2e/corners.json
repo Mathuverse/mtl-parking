@@ -1,0 +1,172 @@
+{
+ "_doc": "Ten street corners, one per maintained borough, drawn at random (seed 0.17) among poles near an intersection whose signs all parse. Each pole was looked at in Google Street View on 2026-12-02 (docs/street-corners.md). `expect` is what a driver with no permit should read from the pole's signs (and any sign reaching that curb), on the curb the pole stands on. Written by hand from the sign texts, but after the app's answers had been printed, so it is not blind; the reasoning for each is in docs/street-corners.md. `miss` records a known wrong answer and what the app says instead.",
+ "times": [
+  "2027-05-11T08:30",
+  "2027-05-11T13:45",
+  "2027-05-12T12:45",
+  "2027-05-15T10:00",
+  "2027-01-12T08:30"
+ ],
+ "corners": [
+  {
+   "id": 1,
+   "borough": "Ahuntsic-Cartierville",
+   "street": "Joseph-Lamarche",
+   "pole": 118295,
+   "lon": -73.646958,
+   "lat": 45.564517,
+   "expect": [
+    "allowed",
+    "allowed",
+    "no_parking",
+    "allowed",
+    "allowed"
+   ]
+  },
+  {
+   "id": 2,
+   "borough": "Anjou",
+   "street": "Goncourt",
+   "pole": 283665,
+   "lon": -73.551176,
+   "lat": 45.602168,
+   "expect": [
+    "no_parking",
+    "allowed",
+    "allowed",
+    "allowed",
+    "allowed"
+   ],
+   "miss": {
+    "app": [
+     "no_parking",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    "why": "a sign on the next pole, STATIONNEMENT RÉSERVÉ VÉHICULE DE PROMENADE 24H-8H, is not parsed, so the stretch is unknown whenever the cleaning ban is off"
+   }
+  },
+  {
+   "id": 3,
+   "borough": "Côte-des-Neiges-Notre-Dame-de-Grâce",
+   "street": "Décarie",
+   "pole": 151244,
+   "lon": -73.648051,
+   "lat": 45.492398,
+   "expect": [
+    "no_parking",
+    "limited",
+    "limited",
+    "allowed",
+    "allowed"
+   ]
+  },
+  {
+   "id": 4,
+   "borough": "Le Plateau-Mont-Royal",
+   "street": "Garnier",
+   "pole": 128100,
+   "lon": -73.579568,
+   "lat": 45.532347,
+   "expect": [
+    "allowed",
+    "no_parking",
+    "no_parking",
+    "no_parking",
+    "allowed"
+   ]
+  },
+  {
+   "id": 5,
+   "borough": "Le Sud-Ouest",
+   "street": "Allard",
+   "pole": 82776,
+   "lon": -73.595484,
+   "lat": 45.450816,
+   "expect": [
+    "no_parking",
+    "limited",
+    "limited",
+    "limited",
+    "allowed"
+   ]
+  },
+  {
+   "id": 6,
+   "borough": "Mercier-Hochelaga-Maisonneuve",
+   "street": "Sherbrooke Est",
+   "pole": 27546,
+   "lon": -73.525237,
+   "lat": 45.613753,
+   "expect": [
+    "no_stopping",
+    "allowed",
+    "allowed",
+    "allowed",
+    "no_stopping"
+   ]
+  },
+  {
+   "id": 7,
+   "borough": "Outremont",
+   "street": "Place du Vésinet",
+   "pole": 185331,
+   "lon": -73.600853,
+   "lat": 45.51472,
+   "expect": [
+    "no_parking",
+    "limited",
+    "limited",
+    "limited",
+    "limited"
+   ]
+  },
+  {
+   "id": 8,
+   "borough": "Rosemont-La Petite-Patrie",
+   "street": "Brossard",
+   "pole": 137294,
+   "lon": -73.570477,
+   "lat": 45.580881,
+   "expect": [
+    "no_parking",
+    "no_parking",
+    "no_parking",
+    "no_parking",
+    "no_parking"
+   ]
+  },
+  {
+   "id": 9,
+   "borough": "Ville-Marie",
+   "street": "Notre-Dame Ouest",
+   "pole": 63029,
+   "lon": -73.565503,
+   "lat": 45.492215,
+   "expect": [
+    "paid",
+    "paid",
+    "paid",
+    "paid",
+    "paid"
+   ]
+  },
+  {
+   "id": 10,
+   "borough": "Villeray-Saint-Michel-Parc-Extension",
+   "street": "Foucher",
+   "pole": 37074,
+   "lon": -73.63151,
+   "lat": 45.546017,
+   "expect": [
+    "no_stopping",
+    "no_stopping",
+    "no_stopping",
+    "no_stopping",
+    "no_stopping"
+   ]
+  }
+ ]
+}
