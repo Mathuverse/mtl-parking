@@ -191,3 +191,27 @@ def test_security_headers_and_no_point_in_the_log(
     logged = " ".join(m.getMessage() for m in caplog.records)
     assert "/api/spot" in logged
     assert "73.58" not in logged and "45.52" not in logged and "testclient" not in logged
+
+
+def test_paid_layer_agrees_with_the_regulations(
+    client: TestClient, built: psycopg.Connection
+) -> None:
+    from mtl_parking.web.paid import load_regulations  # noqa: PLC0415
+
+    row = built.execute(
+        "SELECT p.longitude, p.latitude, p.no_place, r.code FROM staging.paid_place p "
+        "JOIN staging.paid_place_regulation pr USING (no_place) "
+        "JOIN staging.paid_regulation r USING (code) WHERE r.type = 'U' ORDER BY 3 LIMIT 1"
+    ).fetchone()
+    assert row is not None
+    lon, lat, no, code = row
+    bbox = f"{lon - 0.002},{lat - 0.002},{lon + 0.002},{lat + 0.002}"
+    regs = load_regulations(built)
+    for when in (AT, "2026-12-08T23:30", "2026-12-13T08:00"):
+        r = client.get("/api/paid", params={"bbox": bbox, "at": when})
+        assert r.status_code == 200
+        fc = r.json()
+        place = next(f for f in fc["features"] if f["id"] == no)
+        expected = regs[code].in_force(datetime.fromisoformat(when).replace(tzinfo=TZ))
+        assert place["properties"]["paid_now"] is expected
+        assert place["properties"]["paid_hours"] == [p.as_json() for p in regs[code].periods]

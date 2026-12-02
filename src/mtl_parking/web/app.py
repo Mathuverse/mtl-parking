@@ -43,6 +43,7 @@ from mtl_parking.web.answers import (
 )
 from mtl_parking.web.catalog import Catalog, CatalogHolder
 from mtl_parking.web.ics import move_by_event
+from mtl_parking.web.paid import PLACES_SQL, Regulation, load_regulations, place_feature
 
 log = logging.getLogger("mtl_parking.web")
 
@@ -50,6 +51,7 @@ log = logging.getLogger("mtl_parking.web")
 LON_MIN, LON_MAX, LAT_MIN, LAT_MAX = -74.1, -73.4, 45.35, 45.75
 MAX_BBOX_LON, MAX_BBOX_LAT = 0.03, 0.02  # about 2.3 km x 2.2 km: zoom 15 on a laptop screen
 MAX_FEATURES = 8000
+MAX_PAID = 5000
 SPOT_RADIUS_M = 40
 NEARBY_LIMIT = 10
 MAX_AHEAD = timedelta(days=366)
@@ -389,6 +391,31 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
                     "measured": MEASURED,
                 }
             return {"build": c.build_id, **quality_cache[c.build_id]}
+
+    paid_cache: dict[int, dict[str, Regulation]] = {}
+
+    @app.get("/api/paid")
+    def paid(
+        bbox: Annotated[str, Query(max_length=100, description="west,south,east,north")],
+        at: At = None,
+    ) -> dict[str, Any]:
+        """Paid spaces in the box: rate, maximum stay, paid hours, and whether each one is paid or
+        banned at ``at`` (GeoJSON). Never whether a space is free: no such data is published."""
+        w, s, e, n = parse_bbox(bbox)
+        t = parse_at(at, now())
+        with pool.connection() as conn:
+            c = cat(conn)
+            if c.build_id not in paid_cache:
+                paid_cache.clear()
+                paid_cache[c.build_id] = load_regulations(conn)
+            rows = conn.execute(PLACES_SQL, (w, s, e, n, MAX_PAID)).fetchall()
+        regs = paid_cache[c.build_id]
+        return {
+            "type": "FeatureCollection",
+            "at": t.isoformat(),
+            "truncated": len(rows) >= MAX_PAID,
+            "features": [place_feature(r, regs, t) for r in rows],
+        }
 
     @app.get("/api/stretches")
     def stretches(

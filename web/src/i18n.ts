@@ -62,6 +62,9 @@ const S = {
     schoolNote: "Les jours d'école sont approximatifs.",
     fullscreen: "Plein écran",
     openFull: "Ouvrir en plein écran",
+    paidLayer: "Places tarifées (Agence de mobilité durable)",
+    paidNow: "payante à ce moment", paidFree: "gratuite à ce moment", paidBanned: "interdite à ce moment",
+    paidZoom: "zoomez pour voir les places",
   },
   en: {
     title: "Can I Park Here? MTL",
@@ -119,6 +122,9 @@ const S = {
     schoolNote: "School days are approximated.",
     fullscreen: "Full screen",
     openFull: "Open full screen",
+    paidLayer: "Paid spaces (Agence de mobilité durable)",
+    paidNow: "paid at that time", paidFree: "free at that time", paidBanned: "banned at that time",
+    paidZoom: "zoom in to see the spaces",
   },
 } as const;
 

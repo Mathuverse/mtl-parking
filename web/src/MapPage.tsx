@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { AnswerCard } from "./AnswerCard";
+import { PaidCard } from "./PaidCard";
 import { STATUS, useLang, useT } from "./i18n";
-import { api, atFor, query, type Answer, type Preset, type Status, type UserClass } from "./lib";
+import { api, atFor, query, type Answer, type PaidPlace, type Preset, type Status, type UserClass } from "./lib";
 
 maplibregl.setWorkerUrl(new URL("/maplibre/maplibre-gl-worker.mjs", location.origin).href);
 
@@ -22,6 +23,9 @@ const ORDER: Status[] = ["allowed", "limited", "paid", "no_parking", "no_stoppin
 
 type FC = GeoJSON.FeatureCollection & { truncated?: boolean };
 const EMPTY: FC = { type: "FeatureCollection", features: [] };
+const PAID_MIN_ZOOM = 16;
+// Paid spaces: amber when paid at the chosen time, green when free, red when banned.
+const PAID_COLOURS = { paid: "#b35c00", free: "#14804f", banned: "#c8243a" };
 
 export default function MapPage() {
   const lang = useLang();
@@ -31,31 +35,48 @@ export default function MapPage() {
   const [preset, setPreset] = useState<Preset>("now");
   const [custom, setCustom] = useState("");
   const [users, setUsers] = useState<UserClass[]>([]);
-  const [zoomOk, setZoomOk] = useState(false);
+  const [zoom, setZoom] = useState(0);
+  const zoomOk = zoom >= MIN_ZOOM;
   const [truncated, setTruncated] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [spot, setSpot] = useState<{ sides: Answer[]; lngLat: [number, number] } | null>(null);
   const [nearby, setNearby] = useState<Answer[] | null>(null);
   const [hours, setHours] = useState(2);
+  const [showPaid, setShowPaid] = useState(false);
+  const [paidPick, setPaidPick] = useState<PaidPlace | null>(null);
+  const paidById = useRef(new Map<string, PaidPlace>());
   const at = atFor(preset, custom);
-  const state = useRef({ at, users });
-  state.current = { at, users };
+  const state = useRef({ at, users, showPaid });
+  state.current = { at, users, showPaid };
 
   // --- the curb layer for the visible box ------------------------------------------------------
   const refresh = useCallback(async () => {
     const map = mapRef.current;
     if (!map) return;
     const ok = map.getZoom() >= MIN_ZOOM;
-    setZoomOk(ok);
+    setZoom(map.getZoom());
     const src = map.getSource("curbs") as maplibregl.GeoJSONSource | undefined;
-    if (!ok || !src) { src?.setData(EMPTY); return; }
+    const paidSrc = map.getSource("paid") as maplibregl.GeoJSONSource | undefined;
+    if (!ok || !src) { src?.setData(EMPTY); paidSrc?.setData(EMPTY); return; }
     const b = map.getBounds();
     const bbox = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map((x) => x.toFixed(5)).join(",");
     setBusy(true);
     try {
-      const fc = await api<FC>(`/api/stretches${query({ bbox, at: state.current.at, user: state.current.users })}`);
+      const wantPaid = state.current.showPaid && map.getZoom() >= PAID_MIN_ZOOM;
+      const [fc, paid] = await Promise.all([
+        api<FC>(`/api/stretches${query({ bbox, at: state.current.at, user: state.current.users })}`),
+        wantPaid ? api<FC>(`/api/paid${query({ bbox, at: state.current.at })}`) : Promise.resolve(EMPTY),
+      ]);
       src.setData(fc);
+      paidById.current = new Map(paid.features.map((f) => [String(f.id), f.properties as PaidPlace]));
+      paidSrc?.setData({
+        ...paid,
+        features: paid.features.map((f) => {
+          const p = f.properties as PaidPlace;
+          return { ...f, properties: { id: p.id, k: p.banned_now ? "banned" : p.paid_now ? "paid" : "free" } };
+        }),
+      });
       setTruncated(Boolean(fc.truncated));
       setError(null);
     } catch (e) {
@@ -67,6 +88,7 @@ export default function MapPage() {
 
   const ask = useCallback(async (lng: number, lat: number) => {
     setNearby(null);
+    setPaidPick(null);
     try {
       const r = await api<{ sides: Answer[] }>(`/api/spot${query({ lon: lng.toFixed(6), lat: lat.toFixed(6), at: state.current.at, user: state.current.users })}`);
       setSpot({ sides: r.sides, lngLat: [lng, lat] });
@@ -91,6 +113,7 @@ export default function MapPage() {
     map.on("load", () => {
       map.addSource("curbs", { type: "geojson", data: EMPTY });
       map.addSource("picked", { type: "geojson", data: EMPTY });
+      map.addSource("paid", { type: "geojson", data: EMPTY });
       map.addLayer({
         id: "picked", type: "line", source: "picked",
         paint: { "line-color": "#111", "line-width": ["interpolate", ["linear"], ["zoom"], 15, 9, 19, 18], "line-opacity": 0.25 },
@@ -105,10 +128,25 @@ export default function MapPage() {
           "line-dasharray": ["match", ["get", "s"], "no_signs", ["literal", [1.5, 1.5]], ["literal", [1, 0]]] as unknown as number[],
         },
       });
+      map.addLayer({
+        id: "paid", type: "circle", source: "paid", minzoom: PAID_MIN_ZOOM,
+        paint: {
+          "circle-color": ["match", ["get", "k"], "paid", PAID_COLOURS.paid, "banned", PAID_COLOURS.banned, PAID_COLOURS.free] as unknown as string,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 16, 3, 19, 7] as unknown as number,
+          "circle-stroke-color": "#fff", "circle-stroke-width": 1.2,
+        },
+      });
       void refresh();
     });
     map.on("moveend", () => void refresh());
-    map.on("click", (e) => void ask(e.lngLat.lng, e.lngLat.lat));
+    map.on("click", (e) => {
+      const hit = map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ["paid"] })[0];
+      const place = hit ? paidById.current.get(String(hit.properties.id)) : undefined;
+      if (place) { setSpot(null); setNearby(null); setPaidPick(place); return; }
+      void ask(e.lngLat.lng, e.lngLat.lat);
+    });
+    map.on("mouseenter", "paid", () => { map.getCanvas().style.cursor = "pointer"; });
+    map.on("mouseleave", "paid", () => { map.getCanvas().style.cursor = ""; });
     map.on("mouseenter", "curbs", () => { map.getCanvas().style.cursor = "pointer"; });
     map.on("mouseleave", "curbs", () => { map.getCanvas().style.cursor = ""; });
     return () => map.remove();
@@ -118,8 +156,9 @@ export default function MapPage() {
   useEffect(() => {
     void refresh();
     if (spot) void ask(spot.lngLat[0], spot.lngLat[1]);
+    setPaidPick(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [at, users.join(",")]);
+  }, [at, users.join(","), showPaid]);
 
   const locate = () => {
     if (!navigator.geolocation) { setError(t.locateFailed); return; }
@@ -187,6 +226,17 @@ export default function MapPage() {
             <label key={u}><input type="checkbox" checked={users.includes(u)} onChange={() => toggleUser(u)} /> {t[u]}</label>
           ))}
         </fieldset>
+        <label className="inline">
+          <input type="checkbox" checked={showPaid} onChange={() => setShowPaid(!showPaid)} /> {t.paidLayer}
+        </label>
+        {showPaid && (
+          <ul className="legend" aria-label={t.paidLayer}>
+            <li><i className="dot" style={{ background: PAID_COLOURS.paid }} aria-hidden="true" />{t.paidNow}</li>
+            <li><i className="dot" style={{ background: PAID_COLOURS.free }} aria-hidden="true" />{t.paidFree}</li>
+            <li><i className="dot" style={{ background: PAID_COLOURS.banned }} aria-hidden="true" />{t.paidBanned}</li>
+            {zoom < PAID_MIN_ZOOM && <li>{t.paidZoom}</li>}
+          </ul>
+        )}
         <div className="row">
           <button className="btn" onClick={locate}>{t.locate}</button>
           <label className="inline">
@@ -205,9 +255,10 @@ export default function MapPage() {
         </p>
       </section>
 
-      {(spot || nearby) && (
+      {(spot || nearby || paidPick) && (
         <aside className="panel glass" aria-label={t.whereCanI}>
-          <button className="x" onClick={() => { setSpot(null); setNearby(null); }} aria-label={t.close}>×</button>
+          <button className="x" onClick={() => { setSpot(null); setNearby(null); setPaidPick(null); }} aria-label={t.close}>×</button>
+          {paidPick && <PaidCard p={paidPick} />}
           {spot && spot.sides.length === 0 && <p>{t.noSide}</p>}
           {spot && spot.sides.map((a) => <AnswerCard key={a.stretch_id} a={a} at={at} users={users} />)}
           {nearby && (

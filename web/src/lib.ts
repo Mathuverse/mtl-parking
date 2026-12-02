@@ -127,3 +127,20 @@ export function query(params: Record<string, string | number | null | undefined 
   const s = q.toString();
   return s ? `?${s}` : "";
 }
+
+export interface PaidPeriod { days: number[]; start: string; end: string }
+export interface PaidRegulation { code: string; type: string; text: string; season: [string, string]; periods: PaidPeriod[] }
+export interface PaidPlace {
+  id: string;
+  street: string | null;
+  lot: boolean;
+  disabled: boolean;
+  rate_cents: number | null;
+  max_cents: number | null;
+  max_hours: number | null;
+  paid_now: boolean;
+  banned_now: string | null;
+  paid_hours: PaidPeriod[];
+  bans: PaidRegulation[];
+  other: string[]; // regulation texts not evaluated
+}

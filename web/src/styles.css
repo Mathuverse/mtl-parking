@@ -104,3 +104,7 @@ details summary { cursor: pointer; font-weight: 600; font-size: 14px; min-height
 .bar { height: 8px; border-radius: 4px; background: rgba(17, 17, 17, .08); min-width: 80px; }
 .bar > i { display: block; height: 100%; border-radius: 4px; background: var(--yes); }
 .scroll { overflow: auto; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 4px 0 0; font-size: 14px; }
+.facts dt { color: var(--mute); }
+.facts dd { margin: 0; }
+.legend i.dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #fff; }
