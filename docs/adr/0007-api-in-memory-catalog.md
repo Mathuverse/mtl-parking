@@ -31,7 +31,9 @@ the driver, so it cannot be precomputed for every combination.
 
 - Locally (Apple M4, Postgres in Docker on the same machine), `/api/spot` takes p50 3.8 ms,
   p99 5.5 ms over 500 random curb points (docs/phase4-report.md says how it was measured).
-- Memory: one copy of the catalog per worker process, so the container runs one worker.
+- Memory: one copy of the catalog per worker process, so the container runs one worker
+  (188 MiB right after start). On the homelab, `/api/spot` is p99 22 ms through Traefik
+  (docs/phase6-report.md).
 - The server holds no per-user state, so it can scale to zero behind Sablier.
 - Re-evaluating on every request keeps the answers exactly the engine's, which the tests check
   (`/api/reminder.ics` against `allowed_for`, `/api/spot` against `evaluate`).

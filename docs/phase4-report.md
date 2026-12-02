@@ -2,7 +2,7 @@
 
 Measured on 2026-12-02 on build 8 (`docs/phase3-report.md`), on an Apple M4 laptop with
 Postgres + PostGIS in Docker on the same machine. **These are local numbers.** The goal (a map
-click answered in under 300 ms) is about the homelab; that measurement is in the Phase 6 report.
+click answered in under 300 ms) is about the homelab; that measurement is in [phase6-report.md](phase6-report.md).
 
 ## What was built
 

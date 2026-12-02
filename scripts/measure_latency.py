@@ -2,6 +2,10 @@
 
     uv run python scripts/measure_latency.py [BASE_URL] [N]
 
+HOST_HEADER=parking.localhost sends that Host header (to go through the homelab's Traefik on
+127.0.0.1:8088). PACE=0.6 waits that many seconds between requests, to stay under the server's
+rate limit (120 per minute by default). Only 200 responses are timed.
+
 Picks N curb stretches at random (seed 17) from the database in DATABASE_URL, takes the middle of
 each, and asks the server for the answer there at the current time, one request at a time after
 five warm-up requests. Reports the wall time seen by this client (connection reused, as a
@@ -10,6 +14,7 @@ browser would) and the server's own time from its ``Server-Timing`` header, as p
 
 from __future__ import annotations
 
+import os
 import random
 import statistics
 import sys
@@ -42,19 +47,27 @@ def main() -> None:
     wall: list[float] = []
     server: list[float] = []
     statuses: dict[int, int] = {}
-    with httpx.Client(base_url=base, timeout=10) as http:
+    pace = float(os.environ.get("PACE", "0"))
+    headers = {"host": os.environ["HOST_HEADER"]} if os.environ.get("HOST_HEADER") else {}
+    with httpx.Client(base_url=base, timeout=10, headers=headers) as http:
         for i, (lon, lat) in enumerate(sample):
             t = time.perf_counter()
             r = http.get("/api/spot", params={"lon": f"{lon:.6f}", "lat": f"{lat:.6f}"})
             ms = (time.perf_counter() - t) * 1000
+            time.sleep(pace)
             if i < 5:
                 continue
             statuses[r.status_code] = statuses.get(r.status_code, 0) + 1
+            if r.status_code != 200:
+                continue
             wall.append(ms)
             timing = r.headers.get("server-timing", "")
             if "dur=" in timing:
                 server.append(float(timing.split("dur=")[1]))
-    print(f"`/api/spot` against {base}, {n} random curb points, sequential, after 5 warm-up calls")
+    print(
+        f"`/api/spot` against {base}, {n} random curb points, sequential, "
+        f"after 5 warm-up calls, {pace}s apart"
+    )
     print(f"statuses: {statuses}")
     print("| | p50 | p95 | p99 | max |")
     print("|---|---|---|---|---|")

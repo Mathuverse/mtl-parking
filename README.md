@@ -5,13 +5,17 @@ exact signs the answer came from. Built on the City of Montréal's open parking-
 
 ![Tapping a curb on rue Berri: "No", no stopping at all times, with the three signs behind the answer; then tomorrow 8 am, the paid-space layer and the English toggle](docs/img/demo.gif)
 
-> **Status: Phase 5 of 6.** A map and API answer for any curb, any moment and your permits,
-> with the exact signs behind each answer. 98.5% of live signs are parsed (no error found on 107
+## Try it live
+
+**[parking.mathuverse.dev](https://parking.mathuverse.dev)**: it sleeps when nobody uses it and
+wakes in about 3 seconds.
+
+> **Status: all six phases done.** 98.5% of live signs are parsed (no error found on 107
 > held-out signs, 95% interval 96.5–100%: [docs/parser-report.md](docs/parser-report.md)); 9 of
 > 10 randomly drawn street corners give the expected answer
-> ([docs/street-corners.md](docs/street-corners.md)); a click is answered by the API in 3.8 ms
-> (p50) / 5.5 ms (p99) on a laptop ([docs/phase4-report.md](docs/phase4-report.md)). Not
-> deployed yet, so there is nothing to try live.
+> ([docs/street-corners.md](docs/street-corners.md)); on the homelab a click is answered in
+> p99 22 ms through its reverse proxy and p99 240 ms over the internet
+> ([docs/phase6-report.md](docs/phase6-report.md) says how it was measured).
 > See [docs/data-notes.md](docs/data-notes.md) for what the data contains and
 > [docs/data-gaps.md](docs/data-gaps.md) for what it is missing.
 
