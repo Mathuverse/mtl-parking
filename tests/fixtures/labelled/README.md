@@ -12,6 +12,21 @@ The fixture the parser's precision is measured on.
   alone, before the parser existed**. Labels are keyed by the exact `DESCRIPTION_RPA` string, so
   the 300 signs share 152 labels.
 
+## Held-out sample
+
+The parser was written while looking at the 152 texts above, so on them it is right by
+construction: `labels.json` is a regression test, not a measure of precision. Precision is
+measured on a second sample the parser never saw:
+
+- `holdout.csv`: **147 live signs** (seed 18, half of each quota above), drawn after the parser
+  was frozen (commit `f94a6f7`), **leaving out every text already in `labels.json`**. 115 distinct
+  texts, 17 borough groups.
+- `holdout_labels.json`: their labels, written by hand from the text alone and committed before
+  the parser was run on them. Same format as below.
+
+Because the texts of the first sample are left out, the held-out sample leans towards rarer
+texts than a plain draw would: a harder test, not an easier one.
+
 ## Label format
 
 `null` means the text is not a rule the model can express (unclear meaning, a rule that

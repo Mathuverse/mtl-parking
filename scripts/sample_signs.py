@@ -1,6 +1,11 @@
 """Draw the stratified sample of live signs that gets hand-labelled.
 
     uv run python scripts/sample_signs.py [data/raw] > tests/fixtures/labelled/sample.csv
+    uv run python scripts/sample_signs.py --seed 18 --scale 0.5 \
+        --exclude tests/fixtures/labelled/labels.json > tests/fixtures/labelled/holdout.csv
+
+The second form drew the held-out sample (2026-12-02), after the parser was frozen: half the
+quotas, and none of the texts already in the first sample, so the parser has never seen them.
 
 Run once, before the parser existed (2026-12-02), and committed: re-running on a later download
 gives a different sample. Strata come from simple patterns on the raw text, not from the parser,
@@ -11,6 +16,8 @@ Plateau.
 
 from __future__ import annotations
 
+import argparse
+import json
 import random
 import re
 import sys
@@ -52,15 +59,26 @@ def stratum(text: str | None) -> str:  # noqa: PLR0911 - one return per stratum
 
 
 def main() -> None:
-    raw = Path(sys.argv[1] if len(sys.argv) > 1 else "data/raw")
-    signs = validate(SOURCES_BY_KEY["sign"], raw).frame.filter(pl.col("description_rep") == "Réel")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("raw", nargs="?", default="data/raw", type=Path)
+    ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--scale", type=float, default=1.0, help="multiply every quota")
+    ap.add_argument("--exclude", type=Path, help="labels.json whose texts are left out")
+    args = ap.parse_args()
+    signs = validate(SOURCES_BY_KEY["sign"], args.raw).frame.filter(
+        pl.col("description_rep") == "Réel"
+    )
+    if args.exclude:
+        seen = list(json.loads(args.exclude.read_text("utf-8")))
+        signs = signs.filter(~pl.col("description_rpa").fill_null("").is_in(seen))
     signs = signs.with_columns(
         pl.col("description_rpa").map_elements(stratum, return_dtype=pl.String).alias("stratum"),
         pl.col("nom_arrond").fill_null("(none)"),
     ).sort("panneau_id_pan")
-    rng = random.Random(SEED)  # noqa: S311 - sampling, not security
+    rng = random.Random(args.seed)  # noqa: S311 - sampling, not security
     picked: list[dict[str, object]] = []
-    for name, quota in QUOTAS.items():
+    for name, full in QUOTAS.items():
+        quota = round(full * args.scale)
         pool = signs.filter(pl.col("stratum") == name)
         by_borough = {
             b: rows.to_dicts() for (b,), rows in pool.group_by("nom_arrond", maintain_order=True)

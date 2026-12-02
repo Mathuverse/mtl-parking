@@ -1,0 +1,148 @@
+panneau_id_pan,poteau_id_pot,position_pop,nom_arrond,stratum,code_rpa,description_rpa
+1245046,149790,7,Le Sud-Ouest,no_stopping,AV-PL,\A 15h30-18h30 LUN. AU VEN.
+1284178,61092,7,Rivière-des-Prairies - Pointe-aux-Trembles,no_stopping,AV-PP,\A 15h-18h30 LUN. AU VEN.
+1701973,164338,6,Ahuntsic - Cartierville,no_stopping,AV-AA,\A 07h-09h30 LUN. AU VEN.
+1356171,17566,7,Le Plateau-Mont-Royal,no_stopping,AV-PL,\A 15h30-18h30 LUN. AU VEN.
+1720393,283166,7,Anjou,no_stopping,AV-PL,\A 15h30-18h30 LUN. AU VEN.
+1624711,131201,6,Ville-Marie,no_stopping,AR-CD,\A EXCEPTÉ CORPS CONSULAIRES ET DIPLOMATIQUES
+1883914,254411,7,Villeray - Saint-Michel - Parc-Extension,no_stopping,AD-TE,\A AUX CAMIONS
+956665,225247,7,Montréal-Nord,no_stopping,AV-RC,\A 06h-10h  15h-19h LUN. AU VEN.
+498773,167563,7,Saint-Léonard,no_stopping,AV-AG,\A 07h30-09h30 LUN. AU VEN.
+2081793,24656,7,Côte-des-Neiges - Notre-Dame-de-Grâce,no_stopping,AV-PL,\A 15h30-18h30 LUN. AU VEN.
+846656,206812,3,Saint-Laurent,no_stopping,AV-AC,\A 07h-09h LUN. AU VEN.
+2014816,187932,7,Lachine,no_stopping,LAC-96,\A 8h-16h LUN À VEN 25 AOÛT -23 JUIN
+1540631,182403,7,Outremont,no_stopping,OUT-ADN-11,\A 6h -8h JEUDI 1er AVRIL - 30 NOV
+2065172,109455,6,Rosemont - La Petite-Patrie,no_stopping,AE-JI,\A 7h-16h JOURS D'ECOLE
+845181,218758,7,Mercier - Hochelaga-Maisonneuve,no_stopping,AD-TU,\A POMPIER URGENCE
+363315,105933,7,(none),no_stopping,AD-TU,\A POMPIER URGENCE
+1834329,187471,4,Le Sud-Ouest,no_stopping,AV-AK,\A 6h30-09h LUN A VEN
+1284264,61225,6,Rivière-des-Prairies - Pointe-aux-Trembles,no_stopping,AV-PP,\A 15h-18h30 LUN. AU VEN.
+1392095,29974,6,Ahuntsic - Cartierville,no_stopping,AV-PL,\A 15h30-18h30 LUN. AU VEN.
+1578360,157874,5,Le Plateau-Mont-Royal,no_stopping,AV-AH,\A 06h-09h30 LUN. AU VEN.
+1720386,283163,7,Anjou,no_stopping,AV-PL,\A 15h30-18h30 LUN. AU VEN.
+1771192,57871,5,Ville-Marie,no_stopping,AR-CD,\A EXCEPTÉ CORPS CONSULAIRES ET DIPLOMATIQUES
+1710903,280563,7,Anjou,street_cleaning,SU-PD-A,\P 13h-16h MARDI 1 AVRIL AU 1 DEC
+1653477,28746,7,Ville-Marie,street_cleaning,SU-LM-A,\P 13h30-14h30 LUNDI 1 AVRIL AU 1 DEC
+1683713,29923,5,Rosemont - La Petite-Patrie,street_cleaning,SU-JK-A,\P 12h30-13h30 JEUDI 1 AVRIL AU 1 DEC
+1611904,127071,4,Le Plateau-Mont-Royal,street_cleaning,SU-JK-A,\P 12h30-13h30 JEUDI 1 AVRIL AU 1 DEC
+1557326,68730,7,Mercier - Hochelaga-Maisonneuve,street_cleaning,SU-MV-A,\P 12h30-15h30 MARDI 1AVRIL AU 1DEC
+1763522,48116,7,Côte-des-Neiges - Notre-Dame-de-Grâce,street_cleaning,SU-AF-A,\P 9h-11h MERCREDI 1 AVRIL AU 1 DEC
+859150,201420,7,Saint-Laurent,street_cleaning,SLR-ST-207,\p 13h - 17h mardi 1er mars - 1er déc
+1537241,184838,6,Outremont,street_cleaning,OUT-SDN-12,\P 8h - 12h JEUDI 1ER AVRIL - 30 NOV
+1731154,285917,7,Montréal-Nord,street_cleaning,SU-NL-A,\P 13h-14h MERCREDI 1 AVRIL AU 1 DEC
+1889870,298755,7,Lachine,street_cleaning,LAC-48,\P 9H @ 12H JEUDI 15 MARS AU 15 NOVEMBRE
+1272719,103845,7,Rivière-des-Prairies - Pointe-aux-Trembles,street_cleaning,SU-MD-A,\P 9h30-10h30 MARDI 1 AVRIL AU 1 DEC
+412544,11330,7,Ahuntsic - Cartierville,street_cleaning,SU-JK-A,\P 12h30-13h30 JEUDI 1 AVRIL AU 1 DEC
+816008,82159,7,Le Sud-Ouest,street_cleaning,SU-LV-A,\P 12h30-15h30 LUNDI 1AVRIL AU 1 DEC
+1577712,32976,6,Villeray - Saint-Michel - Parc-Extension,street_cleaning,SB-FA-A,\P 19h30-20h30 LUNDI JEUDI 1 AVRIL AU 1 DEC
+1719177,282626,7,Anjou,street_cleaning,SU-AS-A,\P 8h-11h LUNDI 1 AVRIL AU 1 DEC
+1651976,119217,7,Ville-Marie,street_cleaning,SU-LE-A,\P 10h-11h LUNDI 1 AVRIL AU 1 DEC
+826897,21655,6,Rosemont - La Petite-Patrie,street_cleaning,SB-UT-A,\P 22h-23h MARDI JEUDI 1 AVRIL AU 1 DEC
+1858881,275146,7,Le Plateau-Mont-Royal,street_cleaning,SU-JD-A,\P 9h30-10h30 JEUDI 1 AVRIL AU 1 DEC
+833332,33481,6,Mercier - Hochelaga-Maisonneuve,street_cleaning,SV-SB-A,\P 16h-18h30 LUN A VEN 1 AVRIL AU 1 DEC
+657995,78809,7,Côte-des-Neiges - Notre-Dame-de-Grâce,street_cleaning,SV-AE-A,\P 7h30-8h30 LUN A VEN 1 AVRIL AU 1 DEC
+846489,192441,7,Saint-Laurent,street_cleaning,SLR-ST-204,\p 08h - 12h lundi  1er mars - 1er déc
+1536994,184558,7,Outremont,street_cleaning,OUT-SDN-08,\P 8h - 12h MERCREDI 1ER AVRIL - 30 NOV
+2058110,31622,3,Mercier - Hochelaga-Maisonneuve,no_parking_always,SD-AU,\P AUX AUTOBUS
+2047031,160834,7,Ahuntsic - Cartierville,no_parking_always,SD-AU,\P AUX AUTOBUS
+1751243,253353,7,Rosemont - La Petite-Patrie,no_parking_always,SD-TW,\P EN TOUT TEMPS (TEMPORAIRE - PANNEAU)
+253666,143350,7,Ville-Marie,no_parking_always,R-FC,\P ECXEPTE FOURGON CELLULAIRE SPVM
+1287149,141884,6,Rivière-des-Prairies - Pointe-aux-Trembles,no_parking_always,SD-RM,\P AUX REMORQUES
+1944148,288604,7,Anjou,no_parking_always,ST-TT,\P VENDREDI-SAMEDI-DIMANCHE
+1851605,220336,6,Côte-des-Neiges - Notre-Dame-de-Grâce,no_parking_always,LAC-52,\P (STATIONNEMENT INTERDIT)
+1807810,191962,7,Lachine,no_parking_always,LAC-50,\P D'ICI AU COIN
+1603489,120757,7,Le Sud-Ouest,no_parking_always,SV-TA,\P LUNDI AU VENDREDI
+1003447,174880,7,Saint-Léonard,no_parking_always,LAC-50,\P D'ICI AU COIN
+1843932,98897,4,Le Plateau-Mont-Royal,no_parking_always,SD-VR,\P CARAVANE  HABITATION MOTORISEE  VEHICULE RECREATIF
+1669581,31697,4,Mercier - Hochelaga-Maisonneuve,no_parking_always,SD-AU,\P AUX AUTOBUS
+2101840,132399,4,Ahuntsic - Cartierville,no_parking_always,SD-AU,\P AUX AUTOBUS
+1751248,253361,7,Rosemont - La Petite-Patrie,no_parking_always,SD-TW,\P EN TOUT TEMPS (TEMPORAIRE - PANNEAU)
+2093023,88812,5,Ville-Marie,no_parking_always,SD-TP,\P EN TOUT TEMPS (TEMPORAIRE - PLANCHE)
+1273608,146110,6,Rivière-des-Prairies - Pointe-aux-Trembles,no_parking_always,SD-RM,\P AUX REMORQUES
+1944149,303271,7,Anjou,no_parking_always,ST-TT,\P VENDREDI-SAMEDI-DIMANCHE
+1807808,191963,7,Lachine,no_parking_always,LAC-50,\P D'ICI AU COIN
+1123872,120767,7,Le Sud-Ouest,no_parking_always,SV-TA,\P LUNDI AU VENDREDI
+2099865,74573,6,Le Plateau-Mont-Royal,no_parking_always,SD-VR,\P CARAVANE  HABITATION MOTORISEE  VEHICULE RECREATIF
+952116,2096,7,Mercier - Hochelaga-Maisonneuve,no_parking_always,SD-AU,\P AUX AUTOBUS
+2115507,312364,7,Rosemont - La Petite-Patrie,no_parking_always,SY-AA,\P AIRE D'ATTENTE ÉCOCENTRE
+1062250,231350,7,Rivière-des-Prairies - Pointe-aux-Trembles,no_parking_timed,SD-NL,\P 24h-6h
+2044031,310579,7,Anjou,no_parking_timed,ANJ-47,\P 7H-23H AU CLIGNOTANT
+1357443,183449,4,Outremont,no_parking_timed,SD-JO,\P 7h-22h
+1232426,73528,5,Le Plateau-Mont-Royal,no_parking_timed,SS-OG,\P 9h30-15h30 LUN A SAM
+196241,101500,7,Rosemont - La Petite-Patrie,no_parking_timed,SD-JM,\P 9h-20h
+1794414,292654,5,Montréal-Nord,no_parking_timed,EU-TD, \P 06h-18h CLIGNOTANT 18h-06h FIXE
+1666136,70553,6,Villeray - Saint-Michel - Parc-Extension,no_parking_timed,SV-QE,\P 9H-14H30 LUN A VEN
+1090052,119452,7,Côte-des-Neiges - Notre-Dame-de-Grâce,no_parking_timed,SD-ND,\P 17h-8h
+2116332,59490,6,Le Sud-Ouest,no_parking_timed,SD-JS,\P 8h-22h30
+1493472,50121,7,Ahuntsic - Cartierville,no_parking_timed,SD-JA,\P 7h-19h
+1852445,297145,6,Mercier - Hochelaga-Maisonneuve,no_parking_timed,SD-JG,\P 18h-23h
+1589724,26956,6,Ville-Marie,no_parking_timed,SB-JL,\P 9h-17h MARDI VENDREDI
+565325,175015,5,Saint-Léonard,no_parking_timed,SE-JB,\P 8h-16h JOURS D'ECOLE
+1738981,140862,7,Rivière-des-Prairies - Pointe-aux-Trembles,no_parking_timed,SD-NL,\P 24h-6h
+1775964,283880,6,Anjou,no_parking_timed,SV-PB,\P 13h-16h LUN A VEN
+1536102,184328,3,Outremont,no_parking_timed,OUT-SDE-08,\P 7h30 - 8h30 et 15h - 16h30 JOURS D'ECOLE
+843318,151173,7,Le Plateau-Mont-Royal,no_parking_timed,SV-JY,\P 8h-15h30 LUN A VEN
+196235,101493,7,Rosemont - La Petite-Patrie,no_parking_timed,SD-JM,\P 9h-20h
+1733308,286249,6,Montréal-Nord,no_parking_timed,SV-OC,\P 7h-18h LUN A VEN
+1238657,240695,6,Villeray - Saint-Michel - Parc-Extension,no_parking_timed,SD-NL,\P 24h-6h
+1315416,88677,6,Côte-des-Neiges - Notre-Dame-de-Grâce,no_parking_timed,SS-JC,\P 8h-17h LUN A SAM
+1810127,294288,7,Le Sud-Ouest,no_parking_timed,SU-PB,\P 14h-15h DIMANCHE
+2064918,85331,7,Le Sud-Ouest,no_parking_except,SL-OA,\P 9h-18h LUN A VEN EXCEPTE LIVRAISON
+1635222,274428,7,L'Île-Bizard - Sainte-Geneviève,no_parking_except,LAC-7,\P RÉSERVÉ PERSONNE HANDICAPÉE
+1133893,3053,6,Mercier - Hochelaga-Maisonneuve,no_parking_except,R-PB,\P 9h-22h EXCEPTE S3R
+1722016,283789,5,Anjou,no_parking_except,R-SI,\P EXCEPTE SERVICE D'INCENDIE
+1309873,23672,6,Rosemont - La Petite-Patrie,no_parking_except,R-WS,\P 15h-23h LUN A VEN ET 9h-23h SAM DIM EXCEPTE S3R
+1940670,273264,6,Le Plateau-Mont-Royal,no_parking_except,R-QG-2S,\P (EN TOUT TEMPS) EXCEPTE S3R (2 SECTEURS)
+1660978,121679,6,Côte-des-Neiges - Notre-Dame-de-Grâce,no_parking_except,R-QD,\P 9h-21h LUN A SAM EXCEPTE S3R
+414439,36948,6,Ahuntsic - Cartierville,no_parking_except,R-SP,\P 9h30-18h LUN A VEN EXCEPTE S3R
+1377143,11490,5,Ville-Marie,no_parking_except,R-QG-2S,\P (EN TOUT TEMPS) EXCEPTE S3R (2 SECTEURS)
+1336502,251046,7,Rivière-des-Prairies - Pointe-aux-Trembles,no_parking_except,SL-TT,\P EXCEPTE LIVRAISON (EN TOUT TEMPS)
+1875511,47036,7,Villeray - Saint-Michel - Parc-Extension,no_parking_except,SL-JG,\P 8h-18h LUN A SAM EXCEPTE LIVRAISON
+1197224,172355,7,Saint-Léonard,no_parking_except,R-PI,\P 15h-21h EXCEPTE S3R
+1356411,252266,7,Outremont,no_parking_except,OUT-SDE-11-A,\P 8h30 - 10h30 et 14h - 16h lun à jeu 8h30-10h et 12h - 13h vendredi excepté autobus scolaire
+1708287,59612,5,Le Sud-Ouest,no_parking_except,R-QZ,\P 9h-18h EXCEPTE S3R
+721281,100810,6,Mercier - Hochelaga-Maisonneuve,no_parking_except,R-PB,\P 9h-22h EXCEPTE S3R
+1722017,283789,4,Anjou,no_parking_except,R-SI,\P EXCEPTE SERVICE D'INCENDIE
+1896290,58721,4,Rosemont - La Petite-Patrie,no_parking_except,R-RL,\P 16h-23h EXCEPTE S3R
+2081402,137467,7,Le Plateau-Mont-Royal,no_parking_except,R-VM,\P EXCEPTE VEHICULES MILITAIRES
+1765256,166810,7,Côte-des-Neiges - Notre-Dame-de-Grâce,no_parking_except,R-CD,\P EXCEPTÉ CORPS DIPLOMATIQUE
+1617799,163709,5,Ahuntsic - Cartierville,no_parking_except,R-QW,\P 9h30-18h EXCEPTE S3R
+1831493,164168,7,Ville-Marie,no_parking_except,SL-TT,\P EXCEPTE LIVRAISON (EN TOUT TEMPS)
+1743457,103627,4,Rivière-des-Prairies - Pointe-aux-Trembles,no_parking_except,SL-AK,\P 6h-12h LUN A VEN EXCEPTE LIVRAISON
+1221505,175027,7,Saint-Léonard,parking,PV-JE,P 60 min 08h-19h LUN. AU VEN.
+1585029,23439,7,Villeray - Saint-Michel - Parc-Extension,parking,PS-JG,P 60 min 09h-16h LUN. AU SAM.
+2065883,312100,6,Le Sud-Ouest,parking,PD-JH,P 15 min 09h-21h
+860427,204651,4,Saint-Laurent,parking,PV-OT,P 60 min 7h-18h LUN A VEN
+1813380,192296,7,Lachine,parking,LAC-28,P RÉSERVÉ LUN AU VEN 18 @ 8H ET SAM-DIM DÉTENTEURS DE PERMIS #11
+1677557,234060,7,Côte-des-Neiges - Notre-Dame-de-Grâce,parking,PE-JK,P 15 min 07h-09h LUN A VEN SEPT. A JUIN
+997761,108347,6,Mercier - Hochelaga-Maisonneuve,parking,PD-JG,P 60 min 09h-21h
+1827838,295130,5,Montréal-Nord,parking,PE-JV, P 15min DEBARCADERE 06h30-09h30 ET 15h-18h LUN A VEN JOURS D'ECOLE
+1997612,307176,7,Ahuntsic - Cartierville,parking,PD-JV,P 30 MIN 9H-18H LUN À VEN
+1540448,183979,2,Outremont,parking,OUT-SPM-03,P 15 MIN 7h30 - 9h et 15h30 - 18h LUN À VEN
+2124685,317293,7,Anjou,parking,ANJ-40,P VIGNETTE OBLIGATOIRE 7H-18H LUN À VEN
+1197053,241135,7,Rivière-des-Prairies - Pointe-aux-Trembles,parking,PV-JK,P 02h 08h-18h LUN. AU VEN.
+1904046,151172,6,Le Plateau-Mont-Royal,parking,PV-JN,P 60 min 09h-18h LUN.AU VEN.
+2050786,12274,5,Ville-Marie,parking,PD-TD,P 15 MIN. RESERVE HOTEL
+1156791,23624,3,Rosemont - La Petite-Patrie,parking,PS-JE,P 60 min 08h-19h LUN. AU SAM.
+1204415,169667,7,Saint-Léonard,parking,PS-OP,P 60 min 09h-17h LUN. A SAM
+875751,163595,6,Villeray - Saint-Michel - Parc-Extension,parking,PD-TQ,P 04h
+1912709,90517,5,Le Sud-Ouest,parking,PD-DT,P 15 min
+870189,195943,7,Saint-Laurent,parking,PD-TF,P EN FILE
+1813370,192298,5,Lachine,parking,LAC-28,P RÉSERVÉ LUN AU VEN 18 @ 8H ET SAM-DIM DÉTENTEURS DE PERMIS #11
+1907633,63710,5,Côte-des-Neiges - Notre-Dame-de-Grâce,parking,PD-DT,P 15 min
+1879210,66029,6,Mercier - Hochelaga-Maisonneuve,parking,PV-JO,P 02h 08h-16h LUN. AU VEN.
+1592709,268421,7,L'Île-Bizard - Sainte-Geneviève,other,SLR-ST-02,REMORQUAGE À VOS FRAIS
+2121329,317079,6,Anjou,other,ANJ-31,STATIONNEMENT RÉSERVÉ AUX USAGERS DE L'ARÉNA REMORQUAGE À VOS FRAIS
+2009347,143746,4,Rosemont - La Petite-Patrie,other,GS-A-06,RAPPEL...
+670099,166028,7,Ville-Marie,other,PP-AJ,HORAIRE DE STATIONNEMENT TARIFE 7h-22h
+842697,194988,5,Saint-Laurent,other,SLR-ST-139,60 MIN - 8H À 18H - LUN MER VEN
+1818978,184323,2,Outremont,other,OUT-SDS-04,PANONCEAU   15 AOUT - 28 JUIN
+1411573,156330,5,Mercier - Hochelaga-Maisonneuve,other,GS-V,SORTIE
+502838,168712,7,Le Plateau-Mont-Royal,other,GS-A-07,STATIONNEMENT PAYANT...
+2034687,189490,7,Lachine,other,LAC-24,DÉBARCADÈRE
+1872603,177561,7,Ahuntsic - Cartierville,other,GS-A-06,RAPPEL...
+1635224,274430,7,L'Île-Bizard - Sainte-Geneviève,other,SLR-ST-129,VISITEURS 30 MIN MAX
+1697800,278014,7,Anjou,other,SLR-ST-191,15H00 À 18H00 - LUN À VEN
+1622642,148330,5,Rosemont - La Petite-Patrie,other,GS-A-06,RAPPEL...
+1890268,28864,5,Ville-Marie,other,AV-RG,A 08h-09h30  15h30-18h LUN A VEN
+931188,210304,7,Saint-Laurent,other,SLR-ST-113,10 MIN
