@@ -77,7 +77,7 @@ def test_stage_loads_every_fixture_with_geometry(db: psycopg.Connection, raw_dir
         "FROM staging.sign WHERE src_row = 1"
     ).fetchone()
     assert row is not None and row[0] < 0.1  # given MTM8 X/Y agrees with lon/lat
-    assert _count(db, "staging.street_segment WHERE ST_Length(geom_mtm8) > 0") == 5
+    assert _count(db, "staging.street_segment WHERE ST_Length(geom_mtm8) > 0") == 17
     assert _count(db, "staging.paid_meter_off_street WHERE geom IS NULL") == 2  # the 0,0 rows
     status = db.execute("SELECT status FROM meta.load_run WHERE id = %s", (run_id,)).fetchone()
     assert status == ("staged",)
