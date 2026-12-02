@@ -4,7 +4,7 @@ SHELL := /bin/bash
 HOMELAB ?= $(HOME)/homelab
 LOADER_IMAGE ?= mtl-parking-loader:local
 
-.PHONY: help db load stage measure check lint typecheck test test-unit loader-image homelab-load
+.PHONY: help db load stage measure check lint typecheck test test-unit loader-image homelab-load measure-parser
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -17,6 +17,9 @@ load: db ## One command: download every dataset, validate, migrate, stage (local
 
 stage: db ## Validate and stage the files already in data/raw (no download)
 	uv run mtl-parking-loader stage
+
+measure-parser: ## Coverage and precision of the sign parser -> docs/parser-measurement.md
+	uv run python scripts/measure_parser.py > docs/parser-measurement.md
 
 measure: ## Print the spatial measurements used in docs/data-notes.md (local DB)
 	docker compose exec -T db psql -U parking -d parking -X -f - < scripts/measure_staging.sql

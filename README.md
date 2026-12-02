@@ -3,8 +3,10 @@
 Tap a curb in Montréal, pick a time, and get a clear answer for each side of the street, with the
 exact signs the answer came from. Built on the City of Montréal's open parking-sign data.
 
-> **Status: Phase 1 of 6.** The loader downloads, validates and stages the open datasets into
-> PostGIS. There is no parser, map or API yet, so there is nothing to try live.
+> **Status: Phase 2 of 6.** The loader stages the open datasets into PostGIS, and the sign
+> parser reads 98.5% of live signs, with no error found on 107 held-out signs (95% interval
+> 96.5–100%): see [docs/parser-report.md](docs/parser-report.md). There is no map or API yet, so
+> there is nothing to try live.
 > See [docs/data-notes.md](docs/data-notes.md) for what the data contains.
 
 **Posted signs on the street always take precedence. This is a demo, not legal advice.**
@@ -22,6 +24,12 @@ exact signs the answer came from. Built on the City of Montréal's open parking-
   [scripts/explore_raw.py](scripts/explore_raw.py) and
   [scripts/measure_staging.sql](scripts/measure_staging.sql).
 
+- `mtl_parking.rules.parse(text)`: a sign's text as a structured rule (action, days and hours,
+  season, time limit, exemptions, permit zone), or the reason it was refused. A hand-written
+  tokenizer plus a Lark grammar ([ADR 3](docs/adr/0003-sign-parser-tokenizer-plus-lark.md)),
+  tested on hand-labelled signs and with Hypothesis properties on the time logic.
+  `make measure-parser` regenerates the numbers.
+
 ## Run locally
 
 Needs Docker and [uv](https://docs.astral.sh/uv/).
@@ -34,8 +42,8 @@ make check   # ruff, pyright (strict), pytest (integration tests use Testcontain
 
 ## Stack
 
-Python 3.14 (`>=3.13`) with uv · Polars · httpx · psycopg 3 · PostGIS 3 on Postgres 17 ·
-ruff · pyright strict · pytest + Testcontainers. Python on purpose: the rest of the portfolio is
+Python 3.14 (`>=3.13`) with uv · Polars · httpx · psycopg 3 · Lark · PostGIS 3 on Postgres 17 ·
+ruff · pyright strict · pytest + Hypothesis + Testcontainers. Python on purpose: the rest of the portfolio is
 .NET. Decisions so far: [docs/adr](docs/adr).
 
 ## Data and licence
