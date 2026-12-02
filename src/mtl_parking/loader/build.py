@@ -33,16 +33,26 @@ from mtl_parking.rules.parser import parse
 
 log = logging.getLogger(__name__)
 
+UNREADABLE_PLATE = "sub-plate not understood"
+
 # In the SQL below, as literals: snap within 30 m; "ambiguous" = more than one segment within
 # 15 m; segments of classes 0, 5, 6, 7 at ground level (position 5); stretches drawn 4 m off the
 # centre line, to the left (L) or right (R).
 
+# Live parking signs, plus the parking sub-plates filed with the road signs (STAT-PANONCEAUX) on
+# poles that carry a live parking sign. Sign ids do not overlap between the two files.
 LIVE_SIGNS = """
+WITH parking AS (
+  SELECT *, 'sign' AS source FROM staging.sign WHERE description_rep = 'Réel'
+), plates AS (
+  SELECT r.*, 'road_sign' AS source FROM staging.road_sign r
+  WHERE r.description_rep = 'Réel' AND r.description_cat = 'STAT-PANONCEAUX'
+    AND r.poteau_id_pot IN (SELECT poteau_id_pot FROM parking)
+), s AS (SELECT * FROM parking UNION ALL SELECT * FROM plates)
 SELECT DISTINCT ON (panneau_id_pan)
        panneau_id_pan, poteau_id_pot, position_pop, code_rpa, coalesce(description_rpa, ''),
-       coalesce(fleche_pan, 0), nom_arrond, longitude, latitude
-FROM staging.sign
-WHERE description_rep = 'Réel'
+       coalesce(fleche_pan, 0), nom_arrond, longitude, latitude, source
+FROM s
 ORDER BY panneau_id_pan, date_execution_act DESC NULLS LAST, src_row DESC
 """
 
@@ -106,16 +116,19 @@ class LiveSign:
     lon: float
     lat: float
     reason: str | None
+    source: str  # staging table the sign came from: "sign" or "road_sign"
 
 
 def _read_signs(cur: psycopg.Cursor[Any]) -> list[LiveSign]:
     out: list[LiveSign] = []
-    for sid, pole, pos, code, text, arrow, borough, lon, lat in cur.execute(LIVE_SIGNS):
+    for sid, pole, pos, code, text, arrow, borough, lon, lat, source in cur.execute(LIVE_SIGNS):
         r = parse(text)
         rule = r if isinstance(r, Rule) else None
         reason = None if isinstance(r, Rule) else r.reason
         out.append(
-            LiveSign(PoleSign(sid, pole, pos, text, arrow, rule), code, borough, lon, lat, reason)
+            LiveSign(
+                PoleSign(sid, pole, pos, text, arrow, rule), code, borough, lon, lat, reason, source
+            )
         )
     return out
 
@@ -194,11 +207,12 @@ def _write(
     extra = {s.sign.sign_id: s for s in live}
     with cur.copy(
         "COPY serving.sign (sign_id, pole_id, position, code, text, arrow, rule, unparsed_reason,"
-        " attached_to, borough, geom) FROM STDIN"
+        " attached_to, borough, geom, source) FROM STDIN"
     ) as copy:
         for s in attached:
             e = extra[s.sign_id]
             rule = json.dumps(s.rule.to_label(), ensure_ascii=False) if s.rule else None
+            reason = None if s.rule is not None else (e.reason or UNREADABLE_PLATE)
             copy.write_row(
                 (
                     s.sign_id,
@@ -208,10 +222,11 @@ def _write(
                     s.text,
                     s.arrow,
                     rule,
-                    e.reason,
+                    reason,
                     s.attached_to,
                     e.borough,
                     f"SRID=4326;POINT({e.lon} {e.lat})",
+                    e.source,
                 )
             )
     cur.execute(
@@ -237,6 +252,7 @@ def _stats(
     pieces: list[CurbStretch],
 ) -> dict[str, Any]:
     poles = {s.sign.pole_id for s in live}
+    by_id = {s.sign_id: s for s in attached}
     row = cur.execute("SELECT count(*) FROM serving.pole WHERE candidates > 1").fetchone()
     ambiguous = int(row[0]) if row else 0
     no_geom = cur.execute("SELECT count(*) FROM serving.curb_stretch WHERE geom IS NULL").fetchone()
@@ -244,6 +260,10 @@ def _stats(
     with_signs = [p for p in pieces if p.sign_ids]
     return {
         "live_signs": len(live),
+        "road_file_plates": sum(1 for s in live if s.source == "road_sign"),
+        "unknown_from_plate": sum(
+            1 for s in live if s.reason is None and by_id[s.sign.sign_id].rule is None
+        ),
         "parsed": sum(1 for s in live if s.sign.rule is not None),
         "subplates_attached": sum(1 for s in attached if s.attached_to is not None),
         "poles": len(poles),

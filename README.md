@@ -5,10 +5,10 @@ exact signs the answer came from. Built on the City of Montréal's open parking-
 
 > **Status: Phase 3 of 6.** The loader stages the open datasets into PostGIS, parses 98.5% of
 > live signs (no error found on 107 held-out signs, 95% interval 96.5–100%:
-> [docs/parser-report.md](docs/parser-report.md)), and builds curb stretches that the evaluate
-> engine answers for any moment. Checked against the paid-parking agency's own per-space records,
-> 58.7% of paid spaces get exactly the same schedule of bans over two sample weeks, and 92.2% of
-> space-moments agree ([docs/phase3-report.md](docs/phase3-report.md) says where they differ).
+> [docs/parser-report.md](docs/parser-report.md)), merges 12,509 sub-plates (11,431 of them from
+> the city's road-sign file), and builds curb stretches that the evaluate engine answers for any
+> moment. Checked against the paid-parking agency's own per-space records, 58.8% of paid spaces
+> get exactly the same schedule of bans over two sample weeks, and 92.4% of space-moments agree ([docs/phase3-report.md](docs/phase3-report.md) says where they differ).
 > There is no map or API yet, so there is nothing to try live.
 > See [docs/data-notes.md](docs/data-notes.md) for what the data contains and
 > [docs/data-gaps.md](docs/data-gaps.md) for what it is missing.

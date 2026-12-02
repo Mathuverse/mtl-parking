@@ -5,7 +5,10 @@ A review of every dataset on [donnees.montreal.ca](https://donnees.montreal.ca) 
 looking for anything that changes where and when a car may park. Numbers below were measured on
 that day's files; "not measured" means only the metadata or the first rows were read.
 
-## 1. Parking sub-plates filed with the road signs (changes verdicts)
+## 1. Parking sub-plates filed with the road signs (changes verdicts) — loaded
+
+**Done in build 8:** the loader stages this file and the build merges its 11,431 plates on
+parking poles; see `docs/phase3-report.md`, "Sub-plates from the road-sign file".
 
 The road-sign dataset, *Signalisation routière (excluant le stationnement)* (59 MB, daily),
 holds **12,790 live parking plates** (`DESCRIPTION_CAT = STAT-PANONCEAUX` and similar), and
@@ -26,9 +29,10 @@ has only 1,525 plates. The most common ones:
 | `PANONCEAU EXCEPTE AUTOBUS SCOLAIRE` | 190 |
 
 A season plate under `\P 8h-9h` means the ban only applies in season; without it the engine
-applies it all year. A permit plate exempts residents. These plates must be loaded and merged like
-the others (same columns, same pole ids). The parser needs their vocabulary, and because the
-Phase 2 held-out sample is spent, a new blind sample is needed before claiming precision on them.
+applies it all year. A permit plate exempts residents. These plates had to be loaded and merged like
+the others (same columns, same pole ids), and the parser needed their vocabulary. The Phase 2
+held-out sample is spent, so no precision is claimed on them (a hand-labelled census is used as
+a regression test instead).
 
 ## 2. Curb sides: Géobase double (better geometry and a join key)
 

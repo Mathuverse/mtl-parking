@@ -57,9 +57,34 @@ def c(source: str, target: str, type_: Col = Col.TEXT, *, required: bool = False
 
 SIGNS_PKG = "stationnement-sur-rue-signalisation-courant"
 POLES_PKG = "poteaux-signalisation"
+ROAD_SIGNS_PKG = "panneaux-de-signalisation"
 GEOBASE_PKG = "geobase"
 PAID_PKG = "stationnements-municipaux-tarifes-sur-rue-et-hors-rue"
 AMD = "Agence de mobilité durable"
+
+SIGN_COLUMNS: tuple[Column, ...] = (
+    c("POTEAU_ID_POT", "poteau_id_pot", Col.INT, required=True),
+    c("POSITION_POP", "position_pop", Col.INT),
+    c("PANNEAU_ID_PAN", "panneau_id_pan", Col.INT, required=True),
+    c("PANNEAU_ID_RPA", "panneau_id_rpa", Col.INT),
+    c("DESCRIPTION_RPA", "description_rpa"),
+    c("CODE_RPA", "code_rpa"),
+    c("FLECHE_PAN", "fleche_pan", Col.INT),
+    c("TOPONYME_PAN", "toponyme_pan"),
+    c("DESCRIPTION_CAT", "description_cat"),
+    c("POTEAU_VERSION_POT", "poteau_version_pot", Col.INT),
+    c("DATE_CONCEPTION_POT", "date_conception_pot", Col.DATE),
+    c("DESCRIPTION_RAC", "description_rac"),
+    c("DATE_EXECUTION_ACT", "date_execution_act", Col.DATE),
+    c("PAS_SUR_RUE", "pas_sur_rue", Col.FLAG),
+    c("DESCRIPTION_REP", "description_rep", required=True),
+    c("DESCRIPTION_RTP", "description_rtp"),
+    c("X", "x_mtm8", Col.FLOAT),
+    c("Y", "y_mtm8", Col.FLOAT),
+    c("Longitude", "longitude", Col.FLOAT, required=True),
+    c("Latitude", "latitude", Col.FLOAT, required=True),
+    c("NOM_ARROND", "nom_arrond"),
+)
 
 SOURCES: tuple[Source, ...] = (
     Source(
@@ -68,30 +93,20 @@ SOURCES: tuple[Source, ...] = (
         resource_id="7f1d4ae9-1a12-46d7-953e-6b9c18c78680",
         path="signalisation_stationnement.csv",
         kind=Kind.CSV,
-        columns=(
-            c("POTEAU_ID_POT", "poteau_id_pot", Col.INT, required=True),
-            c("POSITION_POP", "position_pop", Col.INT),
-            c("PANNEAU_ID_PAN", "panneau_id_pan", Col.INT, required=True),
-            c("PANNEAU_ID_RPA", "panneau_id_rpa", Col.INT),
-            c("DESCRIPTION_RPA", "description_rpa"),
-            c("CODE_RPA", "code_rpa"),
-            c("FLECHE_PAN", "fleche_pan", Col.INT),
-            c("TOPONYME_PAN", "toponyme_pan"),
-            c("DESCRIPTION_CAT", "description_cat"),
-            c("POTEAU_VERSION_POT", "poteau_version_pot", Col.INT),
-            c("DATE_CONCEPTION_POT", "date_conception_pot", Col.DATE),
-            c("DESCRIPTION_RAC", "description_rac"),
-            c("DATE_EXECUTION_ACT", "date_execution_act", Col.DATE),
-            c("PAS_SUR_RUE", "pas_sur_rue", Col.FLAG),
-            c("DESCRIPTION_REP", "description_rep", required=True),
-            c("DESCRIPTION_RTP", "description_rtp"),
-            c("X", "x_mtm8", Col.FLOAT),
-            c("Y", "y_mtm8", Col.FLOAT),
-            c("Longitude", "longitude", Col.FLOAT, required=True),
-            c("Latitude", "latitude", Col.FLOAT, required=True),
-            c("NOM_ARROND", "nom_arrond"),
-        ),
+        columns=SIGN_COLUMNS,
         min_rows=100_000,
+        lon_lat=("longitude", "latitude"),
+    ),
+    Source(
+        # Road signs (not parking), same columns as the parking file. Many parking sub-plates
+        # (seasons, towing, permit exemptions) are filed here: see docs/data-gaps.md.
+        key="road_sign",
+        package=ROAD_SIGNS_PKG,
+        resource_id="1f610cd7-c85d-46d8-9c98-86e3f550ee4c",
+        path="signalisation-routiere.csv",
+        kind=Kind.CSV,
+        columns=SIGN_COLUMNS,
+        min_rows=200_000,
         lon_lat=("longitude", "latitude"),
     ),
     Source(

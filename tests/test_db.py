@@ -112,7 +112,16 @@ def test_build_fills_the_serving_tables(db: psycopg.Connection, raw_dir: Path) -
     run = stage(db, _validated(raw_dir))
     build_id = build(db, run)
     live = _count(db, "staging.sign WHERE description_rep = 'Réel'")
+    plates = _count(
+        db,
+        "staging.road_sign r WHERE description_rep = 'Réel' AND description_cat = 'STAT-PANONCEAUX'"
+        " AND poteau_id_pot IN (SELECT poteau_id_pot FROM staging.sign"
+        " WHERE description_rep = 'Réel')",
+    )
+    assert plates >= 1  # the fixture has a permit plate on a parking pole
+    live += plates
     assert _count(db, "serving.sign") == live
+    assert _count(db, "serving.sign WHERE source = 'road_sign'") == plates
     assert _count(db, "serving.pole") == _count(
         db, "(SELECT DISTINCT poteau_id_pot FROM staging.sign WHERE description_rep = 'Réel') p"
     )

@@ -164,7 +164,14 @@ class _Acc:
     side: Side | None = None
     vehicle: Vehicle | None = None
 
+    def no_scoped_exemption(self) -> None:
+        """On a plate, hours after ``EXCEPTE <class>`` would scope the exemption (``EXCEPTE
+        LIVRAISON 7h-11h``), which the model cannot express: refuse rather than widen it."""
+        if self.action is Action.MODIFIER and self.mode == "exempt":
+            raise SignError("conflict: hours after EXCEPTE on a sub-plate")
+
     def add_window(self, w: Window) -> None:
+        self.no_scoped_exemption()
         g = self.groups[-1] if self.groups else None
         if g is None or (g.windows and g.days):
             self.groups.append(_Group(windows=[w]))
@@ -173,6 +180,7 @@ class _Acc:
         self.last = "W"
 
     def add_days(self, days: list[Day]) -> None:
+        self.no_scoped_exemption()
         g = self.groups[-1] if self.groups else None
         if g is None or (g.days and self.last != "D"):
             self.groups.append(_Group(days=list(days)))
@@ -215,7 +223,7 @@ def _assemble(tree: Tree[Token], toks: list[Tok]) -> Rule:
 
 def _token(acc: _Acc, t: Tok) -> None:  # noqa: PLR0912 - one branch per token type
     match t.type:
-        case "HEAD_P" | "HEAD_A" | "P" | "PANONCEAU" | "AND" | "DASH":
+        case "HEAD_P" | "HEAD_A" | "P" | "PANONCEAU" | "AND" | "DASH" | "INFO":
             pass
         case "PAID":
             acc.paid = True

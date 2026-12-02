@@ -46,8 +46,10 @@ SINGLE: dict[str, tuple[str, Any]] = {
     "PANONCEAU": ("PANONCEAU", None),
     "EXCEPTE": ("EXCEPT", None),
     "SAUF": ("EXCEPT", None),
+    "EXEPTE": ("EXCEPT", None),  # sic, on a few plates
     "RESERVE": ("RESERVE", None),
     "SEULEMENT": ("SEULEMENT", None),
+    "SEUL": ("SEULEMENT", None),
     "A": ("RANGE", None),
     "AU": ("RANGE", None),
     "@": ("RANGE", None),
@@ -58,7 +60,7 @@ SINGLE: dict[str, tuple[str, Any]] = {
     "DE": ("DE", None),
     "MIN": ("MIN", None),
 }
-NOISE = frozenset({"PICTO", "PICTOGRAMMES", "PARCOJOUR", "SILHOUETTE"})
+NOISE = frozenset({"PICTO", "PICTOGRAMMES", "PARCOJOUR", "SILHOUETTE", "MAXIMUM"})
 
 
 def _cls(c: UserClass) -> tuple[str, Any]:
@@ -115,6 +117,21 @@ PHRASES: dict[tuple[str, ...], tuple[tuple[str, Any], ...]] = {
         "JOURS DE CLASSE": (("SCHOOL", None),),
         "JOURS DE CLASSES": (("SCHOOL", None),),
         "A ANGLE": (),  # angled parking: no effect on the rule
+        # Sub-plates from the road-sign file (docs/data-gaps.md)
+        "EXCEPTE PERIODE INTERDITE": (("INFO", None),),  # paid, except while banned: no change
+        "ZONE DE REMORQUAGE": (("INFO", None),),  # towing zone: the ban itself is unchanged
+        "TAXIS INCLUS": (("INFO", None),),  # taxis are not exempt: no change
+        "PARCOMETRES INCLUS": (("INFO", None),),
+        "STAT A ANGLE - LIGNE AU SOL A RESPECTER": (("INFO", None),),
+        "2 SECTEURS": (),  # after a permit phrase: the sector numbers are not in the text
+        "BUS": (_cls(UserClass.BUS),),
+        "VEHICULE DE LA STM": (_cls(UserClass.BUS),),
+        "VEHICULES DU SERVICE DE POLICE": (_cls(UserClass.POLICE),),
+        "TRANSPORT SCOLAIRE": (_cls(UserClass.SCHOOL_BUS),),
+        "DEBAR AUTOBUS SCOLAIRE": (_cls(UserClass.SCHOOL_BUS),),
+        "DEBARCADERE RESERVE HANDICAPE": (_cls(UserClass.DISABLED_DROP_OFF),),
+        "VEHICULE MUNIS D'UN PERMIS HANDICAPE": (_cls(UserClass.DISABLED),),
+        "CAMIONS": (("VEHICLE", Vehicle.TRUCK),),
     }.items()
 }
 PERMIT_PHRASES = frozenset(
@@ -124,6 +141,9 @@ PERMIT_PHRASES = frozenset(
         "TITULAIRE DE PERMIS",
         "DETENTEURS DE PERMIS",
         "DETENTEUR DE PERMIS",
+        "VEHICULES MUNIS D'UN PERMIS",
+        "VEHICULES MUNIS D'IN PERMIS",  # sic
+        "TITUL PERMIS",
     )
 )
 MAX_PHRASE = max(len(p) for p in [*PHRASES, *PERMIT_PHRASES])

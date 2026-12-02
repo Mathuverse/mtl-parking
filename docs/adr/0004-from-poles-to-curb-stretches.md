@@ -59,7 +59,11 @@ gives 4.5% (403 of 9,049).
 **Sub-plates.** `POSITION_POP` orders the signs on a pole (0 to 7, a lone sign usually at 7), but
 which end is the top is not consistent in the data. A sub-plate therefore merges into the nearest
 main sign on its pole by position, a tie going to the higher position (the common stack is plate
-at 5, `P 2h` at 6, street cleaning at 7). What the main sign states wins over the plate.
+at 5, `P 2h` at 6, street cleaning at 7). What the main sign states wins over the plate. Plates
+come from the parking file and from the road-sign file (`STAT-PANONCEAUX` rows on a parking pole,
+added in build 8). A plate the parser cannot read makes its main sign unknown, since the sign
+alone could say more than it means; a plate that names users (`RESERVE`, `VEHICULES MUNIS D'UN
+PERMIS`) under a ban exempts them from it.
 
 **Stretches.** Each curb is cut at every coverage edge; pieces with the same sign set are merged,
 slivers under 0.5 m are absorbed, and a property test checks that the pieces tile every curb with

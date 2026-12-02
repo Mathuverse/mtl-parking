@@ -65,3 +65,18 @@ below with the reason, so the measurement stays honest.
 ### Corrections after the first parser run
 
 None yet.
+
+## Parser changes after the freeze
+
+The held-out result in `docs/parser-report.md` (107 of 107 parsed signs right) is for the parser
+frozen at `f94a6f7`. The parser was changed afterwards to read the sub-plates filed with the road
+signs (`road_plates_labels.json`, 109 texts, labelled by hand before the change): new words,
+an optional dash after `PANONCEAU`, informational plates. On the held-out sample that change
+made two more `other`-family signs parse (`DÉBARCADÈRE` and `PANONCEAU   15 AOUT - 28 JUIN`),
+both equal to their label written before the parser saw them, so `make measure-parser` now reports 109 of 109. But the
+held-out texts had been seen by then, so this sample is **no longer blind**: a precision claim for
+a later parser needs a new held-out draw.
+
+`road_plates_labels.json` is a census of every distinct live plate text in the road-sign file, not
+a sample; the vocabulary was written while looking at it, so `tests/test_road_plates.py` is a
+regression test, not a precision measure.

@@ -1,0 +1,817 @@
+{
+ "PANNONCEAU IDENTIFIES MONTREAL LOGO VILLE": null,
+ "PANONCEAU  DETENTION SEULEMENT": null,
+ "PANONCEAU  DIMANCHE": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "sun"
+    ]
+   }
+  ]
+ },
+ "PANONCEAU \"DEUX COTES\"": {
+  "action": "modifier",
+  "side": "both"
+ },
+ "PANONCEAU - EXCEPTE VEHICULES DU SERVICE DE POLICE": {
+  "action": "modifier",
+  "exempt": [
+   "police"
+  ]
+ },
+ "PANONCEAU - EXCEPTE VEHICULES MUNIS D'UN PERMIS": {
+  "action": "modifier",
+  "exempt": [
+   "permit_holder"
+  ]
+ },
+ "PANONCEAU 1 AVRIL AU 1 DEC.": {
+  "action": "modifier",
+  "season": [
+   "04-01",
+   "12-01"
+  ]
+ },
+ "PANONCEAU 1 AVRIL AU 1 OCT": {
+  "action": "modifier",
+  "season": [
+   "04-01",
+   "10-01"
+  ]
+ },
+ "PANONCEAU 1 AVRIL AU 15 NOV": {
+  "action": "modifier",
+  "season": [
+   "04-01",
+   "11-15"
+  ]
+ },
+ "PANONCEAU 1 AVRIL AU 15 OCT": {
+  "action": "modifier",
+  "season": [
+   "04-01",
+   "10-15"
+  ]
+ },
+ "PANONCEAU 1 AVRIL AU 31 OCT": {
+  "action": "modifier",
+  "season": [
+   "04-01",
+   "10-31"
+  ]
+ },
+ "PANONCEAU 1 DEC. AU 1 AVRIL": {
+  "action": "modifier",
+  "season": [
+   "12-01",
+   "04-01"
+  ]
+ },
+ "PANONCEAU 1 DEC. AU 1 MARS": {
+  "action": "modifier",
+  "season": [
+   "12-01",
+   "03-01"
+  ]
+ },
+ "PANONCEAU 1 JUIN AU 1 OCT": {
+  "action": "modifier",
+  "season": [
+   "06-01",
+   "10-01"
+  ]
+ },
+ "PANONCEAU 1 MAI AU 1 NOV": {
+  "action": "modifier",
+  "season": [
+   "05-01",
+   "11-01"
+  ]
+ },
+ "PANONCEAU 1 MARS AU 1 DEC": {
+  "action": "modifier",
+  "season": [
+   "03-01",
+   "12-01"
+  ]
+ },
+ "PANONCEAU 1 NOV AU 1 MAI": {
+  "action": "modifier",
+  "season": [
+   "11-01",
+   "05-01"
+  ]
+ },
+ "PANONCEAU 1 NOV AU 15 AVRIL": {
+  "action": "modifier",
+  "season": [
+   "11-01",
+   "04-15"
+  ]
+ },
+ "PANONCEAU 1 NOV AU 31 MARS": {
+  "action": "modifier",
+  "season": [
+   "11-01",
+   "03-31"
+  ]
+ },
+ "PANONCEAU 1 SEPT AU 30 JUIN": {
+  "action": "modifier",
+  "season": [
+   "09-01",
+   "06-30"
+  ]
+ },
+ "PANONCEAU 1 SEPT AU 31 MAI": {
+  "action": "modifier",
+  "season": [
+   "09-01",
+   "05-31"
+  ]
+ },
+ "PANONCEAU 12h-24h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "12:00",
+      "24:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 15 AVRIL AU 1 NOV": {
+  "action": "modifier",
+  "season": [
+   "04-15",
+   "11-01"
+  ]
+ },
+ "PANONCEAU 15 MAI AU 15 OCT": {
+  "action": "modifier",
+  "season": [
+   "05-15",
+   "10-15"
+  ]
+ },
+ "PANONCEAU 15 MAI AU 15 SEPT": {
+  "action": "modifier",
+  "season": [
+   "05-15",
+   "09-15"
+  ]
+ },
+ "PANONCEAU 15 MARS AU 15 NOV": {
+  "action": "modifier",
+  "season": [
+   "03-15",
+   "11-15"
+  ]
+ },
+ "PANONCEAU 15 NOV AU 1 AVRIL": {
+  "action": "modifier",
+  "season": [
+   "11-15",
+   "04-01"
+  ]
+ },
+ "PANONCEAU 15 NOV AU 15 MARS": {
+  "action": "modifier",
+  "season": [
+   "11-15",
+   "03-15"
+  ]
+ },
+ "PANONCEAU 15h-18h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "15:00",
+      "18:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 15h-19h LUN A VEN": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "windows": [
+     [
+      "15:00",
+      "19:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 15h30-24h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "15:30",
+      "24:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 17h-1h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "17:00",
+      "01:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 18h-24h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "18:00",
+      "24:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 20 AOÛT AU 30 JUIN": {
+  "action": "modifier",
+  "season": [
+   "08-20",
+   "06-30"
+  ]
+ },
+ "PANONCEAU 6h-9h LUN A VEN": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "windows": [
+     [
+      "06:00",
+      "09:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 7h-15h LUN A VEN": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "windows": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 7h-18h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "07:00",
+      "18:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 7h-18h LUN A VEN": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "windows": [
+     [
+      "07:00",
+      "18:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 7h-19h LUN A VEN": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "windows": [
+     [
+      "07:00",
+      "19:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 7h-22h30": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 8h-16h LUN A VEN": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "windows": [
+     [
+      "08:00",
+      "16:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 8h-17h LUN A VEN": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "windows": [
+     [
+      "08:00",
+      "17:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 8h-18h LUN A JEU": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu"
+    ],
+    "windows": [
+     [
+      "08:00",
+      "18:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 8h-20h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 8h-22h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 9h-16h LUN A VEN": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "windows": [
+     [
+      "09:00",
+      "16:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 9h-17h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 9h-17h DIMANCHE": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "sun"
+    ],
+    "windows": [
+     [
+      "09:00",
+      "17:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 9h-18h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "09:00",
+      "18:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 9h-19h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "09:00",
+      "19:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 9h-21h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 9h30-16h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "09:30",
+      "16:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU 9h30-20h": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "windows": [
+     [
+      "09:30",
+      "20:00"
+     ]
+    ]
+   }
+  ]
+ },
+ "PANONCEAU CAMIONS": {
+  "action": "modifier",
+  "vehicle": "truck"
+ },
+ "PANONCEAU CAMIONS SEULEMENT": null,
+ "PANONCEAU DEBAR. AUTOBUS SCOLAIRE": {
+  "action": "modifier",
+  "reserved_for": [
+   "school_bus"
+  ]
+ },
+ "PANONCEAU DEBARCADERE RESERVE HANDICAPE": {
+  "action": "modifier",
+  "reserved_for": [
+   "disabled_drop_off"
+  ]
+ },
+ "PANONCEAU DEBARCADERE SEULEMENT": {
+  "action": "modifier",
+  "reserved_for": [
+   "drop_off"
+  ]
+ },
+ "PANONCEAU EXCEPTE  DEBARCADERE": {
+  "action": "modifier",
+  "exempt": [
+   "drop_off"
+  ]
+ },
+ "PANONCEAU EXCEPTE 05h-08h MAR ET VEN": null,
+ "PANONCEAU EXCEPTE 08h-18h LUNDI": null,
+ "PANONCEAU EXCEPTE 09h-17h JEUDI 1 AVRIL AU 1 DEC": null,
+ "PANONCEAU EXCEPTE 09h-17h LUNDI 1 AVRIL AU 1 DEC": null,
+ "PANONCEAU EXCEPTE 5h-8h LUN ET JEU": null,
+ "PANONCEAU EXCEPTE 9h-17h JEUDI": null,
+ "PANONCEAU EXCEPTE 9h-17h LUNDI": null,
+ "PANONCEAU EXCEPTE 9h-17h LUNDI ET JEUDI": null,
+ "PANONCEAU EXCEPTE 9h-17h MARDI": null,
+ "PANONCEAU EXCEPTE 9h-17h MERCREDI": null,
+ "PANONCEAU EXCEPTE 9h-17h MERCREDI, DU 1ER AVRIL AU 1ER DECEMBRE": null,
+ "PANONCEAU EXCEPTE AUTOBUS SCOLAIRE": {
+  "action": "modifier",
+  "exempt": [
+   "school_bus"
+  ]
+ },
+ "PANONCEAU EXCEPTE BUS": {
+  "action": "modifier",
+  "exempt": [
+   "bus"
+  ]
+ },
+ "PANONCEAU EXCEPTE DEBARCADERE GARDERIE 15 MINUTES": null,
+ "PANONCEAU EXCEPTE LIVRAISON": {
+  "action": "modifier",
+  "exempt": [
+   "delivery"
+  ]
+ },
+ "PANONCEAU EXCEPTE LIVRAISON  7h-11h": null,
+ "PANONCEAU EXCEPTE PERIODE DE LIVRAISON": null,
+ "PANONCEAU EXCEPTE PERIODE INTERDITE": {
+  "action": "modifier"
+ },
+ "PANONCEAU EXCEPTE TAXIS": {
+  "action": "modifier",
+  "exempt": [
+   "taxi"
+  ]
+ },
+ "PANONCEAU EXCEPTE TITULAIRE DE PERMIS": {
+  "action": "modifier",
+  "exempt": [
+   "permit_holder"
+  ]
+ },
+ "PANONCEAU EXCEPTE USAGERS DE L'ARENA": null,
+ "PANONCEAU EXCEPTE VEHICULE DE LA STM": {
+  "action": "modifier",
+  "exempt": [
+   "bus"
+  ]
+ },
+ "PANONCEAU EXCEPTE VEHICULES MUNIS D'IN PERMIS (2 SECTEURS)": {
+  "action": "modifier",
+  "exempt": [
+   "permit_holder"
+  ]
+ },
+ "PANONCEAU EXCEPTE VÉHICULES DE LA VILLE": {
+  "action": "modifier",
+  "exempt": [
+   "city_vehicles"
+  ]
+ },
+ "PANONCEAU EXCEPTÉ PÉRIODE DE STATIONNEMENT À TEMPS LIMITÉ": null,
+ "PANONCEAU EXCEPTÉ TRANSPORT SCOLAIRE": {
+  "action": "modifier",
+  "exempt": [
+   "school_bus"
+  ]
+ },
+ "PANONCEAU EXCEPTÉ VÉHICULES AUTORISÉS": {
+  "action": "modifier",
+  "exempt": [
+   "authorized_vehicles"
+  ]
+ },
+ "PANONCEAU EXCEPTÉ VÉHICULES COMMUNAUTAIRES": null,
+ "PANONCEAU EXEPTÉ VÉHICULE MUNIS D'UN PERMIS (HANDICAPÉ)": {
+  "action": "modifier",
+  "exempt": [
+   "disabled"
+  ]
+ },
+ "PANONCEAU FLECHE A GAUCHE": null,
+ "PANONCEAU JEUDI": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "thu"
+    ]
+   }
+  ]
+ },
+ "PANONCEAU JOURS D'ECOLE": {
+  "action": "modifier",
+  "school_days": true
+ },
+ "PANONCEAU LIVRAISON SEULEMENT": {
+  "action": "modifier",
+  "reserved_for": [
+   "delivery"
+  ]
+ },
+ "PANONCEAU LORSQUE STATIONNEMENT PERMIS-PETITES VOITURES": null,
+ "PANONCEAU LUN A SAM": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ]
+   }
+  ]
+ },
+ "PANONCEAU LUN. AU VEN": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ]
+   }
+  ]
+ },
+ "PANONCEAU LUNDI": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "mon"
+    ]
+   }
+  ]
+ },
+ "PANONCEAU MARDI": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "tue"
+    ]
+   }
+  ]
+ },
+ "PANONCEAU MAXIMUM 15 min": {
+  "action": "modifier",
+  "max_minutes": 15
+ },
+ "PANONCEAU MERCREDI": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "wed"
+    ]
+   }
+  ]
+ },
+ "PANONCEAU PARCOMETRES INCLUS": {
+  "action": "modifier"
+ },
+ "PANONCEAU PERMIS EN DOUBLE FILE": null,
+ "PANONCEAU POUR CUISINE DE RUE PERMIS CR-MTL": null,
+ "PANONCEAU RESERVE GARDERIE": {
+  "action": "modifier",
+  "reserved_for": [
+   "daycare"
+  ]
+ },
+ "PANONCEAU RESERVE HANDICAPE": {
+  "action": "modifier",
+  "reserved_for": [
+   "disabled"
+  ]
+ },
+ "PANONCEAU SAMEDI DIMANCHE": {
+  "action": "modifier",
+  "schedules": [
+   {
+    "days": [
+     "sat",
+     "sun"
+    ]
+   }
+  ]
+ },
+ "PANONCEAU STAT. A ANGLE - LIGNE AU SOL A RESPECTER": {
+  "action": "modifier"
+ },
+ "PANONCEAU TAXIS INCLUS": {
+  "action": "modifier"
+ },
+ "PANONCEAU TITUL. PERMIS SEUL.": {
+  "action": "modifier",
+  "reserved_for": [
+   "permit_holder"
+  ]
+ },
+ "PANONCEAU ZONE DE REMORQUAGE": {
+  "action": "modifier"
+ }
+}

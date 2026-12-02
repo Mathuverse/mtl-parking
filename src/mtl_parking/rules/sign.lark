@@ -8,9 +8,12 @@ no_parking: HEAD_P clause*
 no_stopping: HEAD_A clause*
 permission: P DURATION? clause*
 paid: PAID clause*
-modifier: PANONCEAU? lead clause*
+modifier: PANONCEAU? DASH? lead clause*
 
-?lead: DURATION | window | day_spec | span | EXCEPT | RESERVE
+// A sub-plate can start with anything that qualifies the sign above it. INFO is a plate that
+// changes nothing (ZONE DE REMORQUAGE, EXCEPTE PERIODE INTERDITE, TAXIS INCLUS).
+?lead: DURATION | window | day_spec | span | season | EXCEPT | RESERVE | CLASS | SCHOOL | SIDE
+     | VEHICLE | INFO
 
 ?clause: window
        | day_spec
@@ -46,4 +49,4 @@ season: DU? NUMBER MONTH _to NUMBER MONTH  -> date_season
 _to: RANGE | DASH
 
 %declare HEAD_P HEAD_A P PAID PANONCEAU DURATION TIME DAY MONTH NUMBER RANGE DASH AND DU DE
-%declare ALWAYS EXCEPT RESERVE SEULEMENT CLASS ZONE SIDE VEHICLE SCHOOL MIN UNKNOWN
+%declare ALWAYS EXCEPT RESERVE SEULEMENT CLASS ZONE SIDE VEHICLE SCHOOL MIN UNKNOWN INFO

@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 from typing import Literal
 
-from mtl_parking.rules.model import Action, Rule, Side
+from mtl_parking.rules.model import Action, Rule, Side, UserClass
 
 # FLECHE_PAN, as seen by someone facing the sign from the street (see ADR 4 for how this was
 # established from the data): 2 = left arrow, 3 = right arrow, 8 = both ways, 0 = no arrow.
@@ -63,21 +63,37 @@ class CurbStretch:
 
 
 def merge_modifier(parent: Rule, mod: Rule) -> Rule:
-    """A sub-plate (``PANONCEAU``) adds its hours, season, limit or exemptions to the sign above.
+    """A sub-plate (``PANONCEAU``) adds its hours, season, limit, side or exemptions to the sign
+    above it.
 
-    What the parent already says wins: a plate cannot widen a schedule the sign states.
+    What the parent already says wins: a plate cannot widen a schedule the sign states. On a ban,
+    a plate's ``LIVRAISON SEULEMENT`` (reserved for deliveries) means deliveries may stop there,
+    so it becomes an exemption, as the parser does for ``\\P RESERVE ...``.
     """
+    reserved = mod.reserved_for
+    exempt = parent.exempt | mod.exempt
+    if parent.action in (Action.NO_PARKING, Action.NO_STOPPING):
+        exempt |= reserved
+        reserved = frozenset[UserClass]()
     return dataclasses.replace(
         parent,
         schedules=parent.schedules or mod.schedules,
         season=parent.season or mod.season,
         school_days=parent.school_days or mod.school_days,
         max_minutes=parent.max_minutes if parent.max_minutes is not None else mod.max_minutes,
-        exempt=parent.exempt | mod.exempt,
-        reserved_for=parent.reserved_for | mod.reserved_for,
+        exempt=exempt,
+        reserved_for=parent.reserved_for | reserved,
         permit_zone=parent.permit_zone or mod.permit_zone,
         paid=parent.paid or mod.paid,
+        side=parent.side or mod.side,
     )
+
+
+def is_plate(s: PoleSign) -> bool:
+    """A sub-plate: parsed as a modifier, or a ``PANONCEAU`` text the parser refused."""
+    if s.rule is not None:
+        return s.rule.action is Action.MODIFIER
+    return s.text.lstrip("\\/ ").upper().startswith("PANONCEAU")
 
 
 def attach_modifiers(signs: Sequence[PoleSign]) -> list[PoleSign]:
@@ -86,28 +102,27 @@ def attach_modifiers(signs: Sequence[PoleSign]) -> list[PoleSign]:
     ``POSITION_POP`` orders the signs on a pole, but which end is the top is not consistent in
     the data (ADR 4), so a plate goes to the nearest main sign by position; on a tie, to the one
     with the higher position, as on the common ``plate / P 2h / street cleaning`` stacks. Plates
-    are kept with ``attached_to`` set; a plate with no readable main sign stays unattached.
+    are kept with ``attached_to`` set; a plate with no main sign stays unattached. A plate the
+    parser could not read makes its main sign unreadable too (``rule=None``): we cannot say what
+    the sign means without it.
     """
     ordered = sorted(signs, key=lambda s: (s.position, s.sign_id))
-    mains = [s for s in ordered if s.rule is not None and s.rule.action is not Action.MODIFIER]
+    mains = [s for s in ordered if not is_plate(s)]
     merged: dict[int, PoleSign] = {s.sign_id: s for s in mains}
     plates: list[PoleSign] = []
     for s in ordered:
-        if s.rule is None or s.rule.action is not Action.MODIFIER:
+        if not is_plate(s):
             continue
         if not mains:
             plates.append(s)
             continue
         target = min(mains, key=lambda m: (abs(m.position - s.position), -m.position))
         parent = merged[target.sign_id]
-        if parent.rule is None:  # pragma: no cover - mains are parsed by construction
-            continue
-        merged[target.sign_id] = dataclasses.replace(
-            parent, rule=merge_modifier(parent.rule, s.rule)
-        )
+        if parent.rule is not None:
+            rule = merge_modifier(parent.rule, s.rule) if s.rule is not None else None
+            merged[target.sign_id] = dataclasses.replace(parent, rule=rule)
         plates.append(dataclasses.replace(s, attached_to=target.sign_id))
-    out = [merged.get(s.sign_id, s) for s in ordered if s not in plates]
-    return [m for m in out if m.rule is None or m.rule.action is not Action.MODIFIER] + plates
+    return [merged[s.sign_id] for s in mains] + plates
 
 
 # --- arrows and extent ---------------------------------------------------------------------------

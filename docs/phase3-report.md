@@ -1,7 +1,8 @@
 # Phase 3 report: curb stretches and the evaluate engine
 
 Measured on 2026-12-02 against the data downloaded that day (`docs/data-notes.md`), with
-`mtl-parking-loader build` (build run 7) and `scripts/crosscheck_paid.py`. Re-running them after a
+`mtl-parking-loader build` (build run 8, which adds the sub-plates filed with the road signs) and
+`scripts/crosscheck_paid.py`. Re-running them after a
 reload gives slightly different numbers.
 
 ## What was built
@@ -17,16 +18,21 @@ reload gives slightly different numbers.
 
 | | |
 |---|---|
-| Live signs read | 118,946 |
-| Parsed into rules | 117,138 (98.5%) |
-| Sub-plates merged into a sign | 1,028 |
+| Live signs read (parking file + parking plates from the road-sign file) | 130,377 (118,946 + 11,431) |
+| Parsed into rules | 128,169 (98.3%) |
+| Sub-plates merged into a sign | 12,509 |
+| Signs made unknown by a plate the parser could not read | 461 |
 | Poles with a live sign | 89,453 |
 | Snapped to a street segment (30 m) | 88,434 (98.9%) |
 | of which with another segment within 15 m (near a corner) | 16,613 |
-| Curb stretches | 144,369 |
-| with at least one sign | 105,000 |
+| Curb stretches | 144,363 |
+| with at least one sign | 104,978 |
+| with a sign that carries a road-file plate | 10,803 (352 km) |
 | Curb with signs | 4,150 km |
 | Stretch length with signs: median / p90 / p99 | 30 m / 80 m / 150 m |
+
+The borough table below is from build 7 (before the road-file plates); plates add no poles, and
+the curb with signs moved by 0.2 km in all.
 
 Share of curb (both sides of every street segment of classes 0, 5, 6, 7) that has at least one
 sign, by borough of the curb:
@@ -63,15 +69,43 @@ zones) and reservations (disabled, electric) that apply there. That is a second,
 record of the same street rules. `docs/paid-crosscheck.md` has the full output; in short, over
 every half hour of one week in May and one in January:
 
-- 18,185 on-street paid spaces compared (99.7% are within 10 m of a stretch; 406 left out
+- 18,152 on-street paid spaces compared (99.7% are within 10 m of a stretch; 439 left out
   because a sign on their stretch could not be read).
-- **58.7% have exactly the same schedule** of "an ordinary car may not park" as the signs give,
-  61.5% in the 11 boroughs whose sign inventory is maintained.
-- 92.2% of space-moments agree. When the agency says a space is closed, the signs agree 76.5% of
-  the time; when the signs say closed, the agency agrees 44.4%.
+- **58.8% have exactly the same schedule** of "an ordinary car may not park" as the signs give,
+  61.6% in the 11 boroughs whose sign inventory is maintained.
+- 92.4% of space-moments agree. When the agency says a space is closed, the signs agree 77.0% of
+  the time; when the signs say closed, the agency agrees 45.4%.
 
 The extent rule in ADR 4 was picked with this check, on one half of the spaces, and confirmed on
-the other half (58.9% and 58.4%; the first rule tried gave 55.2% and 55.1%).
+the other half (58.9% and 58.4% in build 7; the first rule tried gave 55.2% and 55.1%).
+
+## Sub-plates from the road-sign file
+
+The parking file has only 1,525 sub-plates; the road-sign file (*Signalisation routière*) files
+11,431 more on the same poles (`DESCRIPTION_CAT = STAT-PANONCEAUX`), such as `EXCEPTE PERIODE
+INTERDITE`, `ZONE DE REMORQUAGE`, `EXCEPTE VEHICULES MUNIS D'UN PERMIS` and season plates
+(`1 AVRIL AU 1 DEC.`). The loader now stages that file too and the build merges these plates like
+the others: a season plate limits the sign above it, an exemption plate exempts, and a plate the
+parser cannot read makes its sign unknown rather than letting the sign apply without it.
+
+All 109 distinct plate texts were labelled by hand before the parser vocabulary was extended
+(`tests/fixtures/labelled/road_plates_labels.json`); the parser now agrees with all of them, 95.9%
+of live plates parse and the rest (474) are labelled as not expressible (scoped exceptions such
+as `EXCEPTE 9h-17h LUNDI`). Because the vocabulary was written while looking at this census, that
+agreement is a regression test, not a precision measure.
+
+Effect on the paid-space check (same day's data; tune / check halves):
+
+| | build 7 | build 8 (with road-file plates) |
+|---|---|---|
+| Same schedule at every moment, all spaces | 58.7% (10,667 of 18,185) | 58.8% (10,668 of 18,152) |
+| tune / check half | 58.9% / 58.4% | 59.0% / 58.5% |
+| Space-moments that agree | 92.2% | 92.4% |
+| Spaces left out (a sign could not be read) | 406 | 439 |
+
+The plates barely move the paid-space check because it does not reach most of them: of the
+10,803 stretches whose signs carry a road-file plate, 1,404 (13%) are within 10 m of a paid space
+(`staging.paid_place`). The other 87% have no second source, so the effect there is not measured.
 
 Where the two still disagree, from the output's breakdowns:
 

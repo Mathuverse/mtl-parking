@@ -10,7 +10,7 @@ Regenerate the full tables with `make measure-parser` (writes
 |---|---|---|
 | **Coverage** | **98.5%** of live signs (117,162 of 118,971) | every live sign (`Réel`) parsed; a sign counts if its text gives a rule |
 | Coverage by distinct text | 91.1% (1,288 of 1,414) | the long tail is one-off free text |
-| **Precision, held-out** | **107 of 107** parsed signs right (88 of 88 texts); 95% Wilson interval **96.5–100%** | 147 signs the parser never saw, labelled blind |
+| **Precision, held-out** | **107 of 107** parsed signs right (88 of 88 texts); 95% Wilson interval **96.5–100%** | 147 signs the parser never saw, labelled blind (parser frozen at `f94a6f7`; a later change made 2 more parse, both right, and the sample is no longer blind: `tests/fixtures/labelled/README.md`) |
 | Precision over all parsed live signs | point estimate 100%; **floor 98.6%** | exact for the 60.5% of parsed signs whose text is in the dev labels, held-out lower bound for the rest |
 | Refusals on not-expressible signs | 24 of 24 (held-out), 18 of 18 (dev) | signs labelled `null` must stay unparsed |
 

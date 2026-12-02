@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from itertools import pairwise
 
-from hypothesis import given
+from hypothesis import example, given
 from hypothesis import strategies as st
 
 from mtl_parking.curbs.stretches import (
@@ -16,7 +16,7 @@ from mtl_parking.curbs.stretches import (
     directions,
     stretches,
 )
-from mtl_parking.rules.model import Rule, UserClass
+from mtl_parking.rules.model import Rule, Side, UserClass
 from mtl_parking.rules.parser import parse
 
 
@@ -58,6 +58,47 @@ def test_subplate_goes_to_the_nearest_sign_and_ties_go_up() -> None:
         [sign(1, "\\P 9h-17h", pos=4), sign(2, "10 MIN", pos=5), sign(3, "P 2h 8h - 22h", pos=6)]
     )
     assert {s.sign_id: s for s in tie}[2].attached_to == 3
+
+
+def test_unreadable_plate_makes_its_sign_unreadable() -> None:
+    signs = [
+        sign(1, "\\P 8h-9h LUN", pos=7),
+        sign(2, "PANONCEAU EXCEPTE 9h-17h LUNDI", pos=6),  # refused: a scoped exception
+    ]
+    assert signs[1].rule is None
+    out = {s.sign_id: s for s in attach_modifiers(signs)}
+    assert out[1].rule is None
+    assert out[2].attached_to == 1
+
+
+def test_plate_side_and_reservation_merge_into_a_ban() -> None:
+    out = {
+        s.sign_id: s
+        for s in attach_modifiers(
+            [
+                sign(1, "\\P EN TOUT TEMPS", pos=7),
+                sign(2, "PANONCEAU LIVRAISON SEULEMENT", pos=6),
+                sign(3, 'PANONCEAU "DEUX COTES"', pos=5),
+            ]
+        )
+    }
+    rule = out[1].rule
+    assert rule is not None
+    assert rule.exempt == {UserClass.DELIVERY}  # reserved for deliveries = they may stop
+    assert rule.reserved_for == frozenset()
+    assert rule.side is Side.BOTH
+
+
+def test_season_plate_limits_the_sign() -> None:
+    out = {
+        s.sign_id: s
+        for s in attach_modifiers(
+            [sign(1, "\\P 8h-9h LUN", pos=7), sign(2, "PANONCEAU 1 AVRIL AU 1 DEC.", pos=6)]
+        )
+    }
+    rule = out[1].rule
+    assert rule is not None and rule.season is not None
+    assert (rule.season.start.month, rule.season.end.month) == (4, 12)
 
 
 def test_plate_does_not_widen_the_sign() -> None:
@@ -127,6 +168,7 @@ def test_both_sides_sign_covers_the_other_curb() -> None:
     assert {(c.side, c.start_m, c.end_m) for c in covs} == {("L", 30.0, 100.0), ("R", 30.0, 100.0)}
 
 
+@example(10.0, [(0.0, 0.109375, 1), (0.25, 0.15625, 1)])  # a sliver between two coverages
 @given(
     st.floats(10, 500),
     st.lists(st.tuples(st.floats(0, 1), st.floats(0, 1), st.integers(1, 5)), max_size=8),
@@ -143,7 +185,12 @@ def test_stretches_tile_each_curb(length: float, raw: list[tuple[float, float, i
     for a, b in pairwise(out):
         assert b.start_m == a.end_m  # no gaps: slivers are absorbed
         assert a.sign_ids != b.sign_ids  # maximal pieces
-    for s in out:
-        mid = (s.start_m + s.end_m) / 2
+    # every piece between coverage edges that is not a sliver keeps exactly its own signs
+    cuts = sorted({0.0, length, *(c.start_m for c in covs), *(c.end_m for c in covs)})
+    for a, b in pairwise(cuts):
+        if b - a < 0.5:
+            continue  # a sliver: absorbed by a neighbour
+        mid = (a + b) / 2
         want = {c.sign_id for c in covs if c.start_m <= mid <= c.end_m}
-        assert set(s.sign_ids) == want
+        piece = next(s for s in out if s.start_m <= mid <= s.end_m)
+        assert set(piece.sign_ids) == want
