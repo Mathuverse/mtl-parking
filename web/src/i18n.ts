@@ -135,6 +135,13 @@ export const LangContext = createContext<Lang>("fr");
 export const useLang = () => useContext(LangContext);
 export const useT = () => strings(useLang());
 
+/** Why the parser refused a sign, in the visitor's language (the API gives English keys). */
+export const REASONS: Record<Lang, Record<string, string>> = {
+  fr: { "unknown words": "mots inconnus", grammar: "grammaire", conflict: "contradiction", "sub-plate not understood": "panonceau non compris" },
+  en: {},
+};
+export const reason = (r: string, lang: Lang) => REASONS[lang][r] ?? r;
+
 export const STATUS: Record<Lang, Record<Status, string>> = {
   fr: {
     no_stopping: "Arrêt interdit", no_parking: "Stationnement interdit", reserved: "Réservé",

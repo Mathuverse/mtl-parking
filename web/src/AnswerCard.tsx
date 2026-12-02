@@ -1,4 +1,4 @@
-import { describeRule, duration, fmtWhen, headline, SIDES, STATUS, useLang, useT } from "./i18n";
+import { describeRule, duration, fmtWhen, headline, reason, SIDES, STATUS, useLang, useT } from "./i18n";
 import { query, type Answer, type UserClass } from "./lib";
 
 export function AnswerCard({ a, at, users }: { a: Answer; at: string | null; users: UserClass[] }) {
@@ -41,7 +41,7 @@ export function AnswerCard({ a, at, users }: { a: Answer; at: string | null; use
                 <code className="signtext" lang="fr">{s.text}</code>
                 {s.plates.map((p, i) => <code key={i} className="plate" lang="fr">{t.plates}: {p}</code>)}
                 <span className="parsed">
-                  {s.rule ? `${t.parsedAs}: ${describeRule(s.rule, lang)}` : `${t.notParsed}${s.unparsed_reason ? ` (${s.unparsed_reason})` : ""}`}
+                  {s.rule ? `${t.parsedAs}: ${describeRule(s.rule, lang)}` : `${t.notParsed}${s.unparsed_reason ? ` (${reason(s.unparsed_reason, lang)})` : ""}`}
                 </span>
                 <span className="meta">
                   {s.code ? `RPA ${s.code} · ` : ""}#{s.sign_id}

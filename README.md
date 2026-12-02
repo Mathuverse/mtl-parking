@@ -3,6 +3,8 @@
 Tap a curb in Montréal, pick a time, and get a clear answer for each side of the street, with the
 exact signs the answer came from. Built on the City of Montréal's open parking-sign data.
 
+![Tapping a curb on rue Berri: "No", no stopping at all times, with the three signs behind the answer; then tomorrow 8 am, the paid-space layer and the English toggle](docs/img/demo.gif)
+
 > **Status: Phase 5 of 6.** A map and API answer for any curb, any moment and your permits,
 > with the exact signs behind each answer. 98.5% of live signs are parsed (no error found on 107
 > held-out signs, 95% interval 96.5–100%: [docs/parser-report.md](docs/parser-report.md)); 9 of
@@ -61,6 +63,77 @@ exact signs the answer came from. Built on the City of Montréal's open parking-
 - **No snow removal** (Planif-Neige needs a token, not requested) and **no real-time
   availability** (none is published).
 - School days are approximated; the paid layer evaluates paid hours and bans only.
+
+## How it works
+
+```mermaid
+flowchart LR
+  subgraph sources[donnees.montreal.ca, CC BY 4.0]
+    signs[Parking signs<br/>+ road signs]
+    poles[Sign poles]
+    geo[Géobase<br/>street centre lines]
+    amd[Paid spaces<br/>Agence de mobilité durable]
+  end
+  subgraph loader[Loader, weekly]
+    v[download + validate] --> st[stage<br/>one transaction] --> p[parse signs<br/>tokenizer + Lark] --> b[snap poles to curbs<br/>cut stretches]
+  end
+  sources --> v
+  b --> db[(PostGIS<br/>staging + serving)]
+  subgraph web[Web container, asleep until visited]
+    api[FastAPI<br/>rules in memory] --> eng[evaluate<br/>pure engine]
+    ui[React + MapLibre]
+  end
+  db --> api
+  ui -- "click: /api/spot" --> api
+  tiles[OpenFreeMap tiles] --> ui
+```
+
+Signs are parsed once per load; answers are computed per request for the moment and permits
+asked, by a pure engine that the tests check against the API's answers.
+
+## Decisions
+
+| ADR | Decision |
+|---|---|
+| [1](docs/adr/0001-psycopg-and-plain-sql-migrations.md) | psycopg 3 and plain SQL migrations, no ORM |
+| [2](docs/adr/0002-stage-as-published-in-one-transaction.md) | Stage the files as published, all in one transaction |
+| [3](docs/adr/0003-sign-parser-tokenizer-plus-lark.md) | Sign parser: hand-written tokenizer + Lark grammar |
+| [4](docs/adr/0004-from-poles-to-curb-stretches.md) | From poles to curb stretches: snapping, arrows, extents |
+| [5](docs/adr/0005-evaluate-semantics.md) | What "can I park here?" means: statuses, exemptions, time |
+| [6](docs/adr/0006-map-tiles-openfreemap.md) | Base map: OpenFreeMap's positron style |
+| [7](docs/adr/0007-api-in-memory-catalog.md) | API: rules in memory, geometry in PostGIS, evaluate per request |
+
+## Tests
+
+- `make check`: ruff, pyright strict, 400 pytest tests: hand-labelled sign fixtures, Hypothesis
+  properties on the time logic and `.ics` output, the engine across DST, holidays and seasons,
+  and every API endpoint on fixture data in a real PostGIS (Testcontainers). Run in CI.
+- `make e2e`: 13 Playwright tests in Chrome against the full city (map click, the ten street
+  corners, French/English). Local only: they need the whole dataset loaded.
+- Measured, not asserted: parser precision ([docs/parser-report.md](docs/parser-report.md)),
+  agreement with the paid-parking agency ([docs/paid-crosscheck.md](docs/paid-crosscheck.md)),
+  ten street corners ([docs/street-corners.md](docs/street-corners.md)), latency
+  ([docs/phase4-report.md](docs/phase4-report.md)).
+
+## Deploy (homelab)
+
+- Images: `ghcr.io/mathuverse/mtl-parking-web` and `-loader`, linux/amd64 + arm64, built by CI
+  from `main`. Both run as a non-root user on a read-only root filesystem.
+- The web container sleeps behind Sablier and wakes on the first visit
+  ([deploy/homelab](deploy/homelab)); `/health` is 200 only once the rules are loaded and the
+  database answers.
+- The loader is a weekly launchd job on the host (`scripts/homelab-load.sh`,
+  [deploy/launchd](deploy/launchd)), not a container schedule: the download needs the internet
+  and the homelab's demo network has none, so the host downloads and a container on that
+  network validates, stages and rebuilds. The running web app picks up the new build within
+  a minute, without a restart.
+
+## Next
+
+- Read the sign texts the parser still refuses (the data-quality page lists them by count).
+- SRRR permit zone outlines, to name the sector on each stretch.
+- Snow removal from Planif-Neige (needs an API token).
+- A fresh blind sample to re-measure parser precision after the Phase 3 changes.
 
 ## Run locally
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLang } from "./i18n";
+import { reason, useLang } from "./i18n";
 import { api, type Meta } from "./lib";
 
 interface QualityData {
@@ -29,7 +29,6 @@ const T = {
     curbNote: "Une bordure sans panneau est affichée « aucun panneau », jamais « permis »: dans plusieurs arrondissements, l'inventaire de la Ville est presque vide.",
     unparsedH: "Panneaux que l'analyseur ne lit pas", reason: "Raison", text: "Texte du panneau",
     reasonsH: "Par raison", method: "Méthode", files: "Jeux de données",
-    reasonNames: { "unknown words": "mots inconnus", grammar: "grammaire", conflict: "contradiction", "sub-plate not understood": "panonceau non compris" } as Record<string, string>,
   },
   en: {
     h: "Data quality",
@@ -42,7 +41,6 @@ const T = {
     curbNote: "A curb with no sign is shown as \"no signs\", never as \"allowed\": in several boroughs the city's inventory is nearly empty.",
     unparsedH: "Signs the parser does not read", reason: "Reason", text: "Sign text",
     reasonsH: "By reason", method: "Method", files: "Datasets",
-    reasonNames: {} as Record<string, string>,
   },
 };
 
@@ -76,7 +74,7 @@ export default function Quality() {
   ];
   const pp = q.measured.parser_precision;
   const pc = q.measured.paid_crosscheck;
-  const rn = (r: string) => t.reasonNames[r] ?? r;
+  const rn = (r: string) => reason(r, lang);
   return (
     <div className="page">
       <header>
