@@ -16,3 +16,10 @@ data/
 .vscode/
 .DS_Store
 .claude/
+# Front end
+web/node_modules/
+web/dist/
+web/public/maplibre/
+web/*.tsbuildinfo
+test-results/
+playwright-report/

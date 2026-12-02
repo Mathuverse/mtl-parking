@@ -15,7 +15,7 @@ from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, LiteralString
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Query, Request, Response
@@ -168,7 +168,8 @@ WHERE c.stretch_id = %(id)s
 # envelope uses the GiST index on geom; the distance is then measured in metres (MTM zone 8).
 NEARBY_SQL = f"""
 WITH p AS (SELECT {POINT} AS pt)
-SELECT c.stretch_id, c.sign_ids, ST_Distance(ST_Transform(c.geom, 32188), p.pt) AS d
+SELECT c.stretch_id, c.sign_ids, ST_Distance(ST_Transform(c.geom, 32188), p.pt) AS d,
+       c.segment_id, c.side
 FROM serving.curb_stretch c, p
 WHERE c.geom && ST_Transform(ST_Expand(p.pt, %(r)s), 4326)
   AND cardinality(c.sign_ids) > 0
@@ -176,6 +177,50 @@ WHERE c.geom && ST_Transform(ST_Expand(p.pt, %(r)s), 4326)
 ORDER BY d
 LIMIT 2000
 """  # noqa: S608 - built from constants only
+
+QUALITY_SQL: dict[str, LiteralString] = {
+    "by_borough": """
+        SELECT coalesce(borough, '?'), count(*), count(rule)
+        FROM serving.sign WHERE attached_to IS NULL GROUP BY 1 ORDER BY 2 DESC
+    """,
+    "unparsed": """
+        SELECT text, unparsed_reason, count(*) FROM serving.sign
+        WHERE rule IS NULL AND attached_to IS NULL GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 40
+    """,
+    "reasons": """
+        SELECT split_part(unparsed_reason, ':', 1), count(*) FROM serving.sign
+        WHERE rule IS NULL AND attached_to IS NULL GROUP BY 1 ORDER BY 2 DESC
+    """,
+    "poles": """
+        SELECT count(*), count(segment_id), count(*) FILTER (WHERE candidates > 1) FROM serving.pole
+    """,
+    "curb": """
+        SELECT coalesce(borough, '?'),
+               round((sum(end_m - start_m) FILTER (WHERE cardinality(sign_ids) > 0)
+                      / 1000)::numeric, 1),
+               round((sum(end_m - start_m) / 1000)::numeric, 1)
+        FROM serving.curb_stretch GROUP BY 1 ORDER BY 3 DESC
+    """,
+}
+
+# Measured offline and published in docs/ (how: docs/parser-report.md, docs/phase3-report.md).
+MEASURED = {
+    "parser_precision": {
+        "right": 107,
+        "parsed": 107,
+        "sample": 147,
+        "wilson_low": 96.5,
+        "wilson_high": 100.0,
+        "parser": "f94a6f7",
+        "doc": "docs/parser-report.md",
+    },
+    "paid_crosscheck": {
+        "compared": 18152,
+        "same_schedule_pct": 58.8,
+        "space_moments_pct": 92.4,
+        "doc": "docs/paid-crosscheck.md",
+    },
+}
 
 META_SQL = """
 SELECT b.id, b.finished_at, b.stats, f.source_key, f.portal_last_modified, f.downloaded_at
@@ -318,6 +363,33 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
             "realtime_availability": False,
         }
 
+    quality_cache: dict[int, dict[str, Any]] = {}
+
+    @app.get("/api/quality")
+    def quality() -> dict[str, Any]:
+        """Parse coverage per borough, what the parser could not read, snapping and curb
+        coverage, for the data-quality page. Computed once per build."""
+        with pool.connection() as conn:
+            c = cat(conn)
+            if c.build_id not in quality_cache:
+                q = {k: conn.execute(v).fetchall() for k, v in QUALITY_SQL.items()}
+                poles = q["poles"][0]
+                quality_cache.clear()
+                quality_cache[c.build_id] = {
+                    "by_borough": [
+                        {"borough": b, "signs": n, "parsed": p} for b, n, p in q["by_borough"]
+                    ],
+                    "unparsed": [{"text": t, "reason": r, "signs": n} for t, r, n in q["unparsed"]],
+                    "reasons": [{"reason": r, "signs": n} for r, n in q["reasons"]],
+                    "poles": {"total": poles[0], "snapped": poles[1], "near_corner": poles[2]},
+                    "curb": [
+                        {"borough": b, "km_with_signs": float(w or 0), "km": float(k or 0)}
+                        for b, w, k in q["curb"]
+                    ],
+                    "measured": MEASURED,
+                }
+            return {"build": c.build_id, **quality_cache[c.build_id]}
+
     @app.get("/api/stretches")
     def stretches(
         bbox: Annotated[str, Query(max_length=100, description="west,south,east,north")],
@@ -393,16 +465,16 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
             cands = conn.execute(NEARBY_SQL, {"lon": lon, "lat": lat, "r": radius}).fetchall()
             memo: dict[Any, int | None] = {}
             found: list[tuple[int, float, int]] = []
-            seen: set[tuple[int, ...]] = set()
-            for sid, sign_ids, d in cands:
+            seen: set[tuple[int, str]] = set()
+            for sid, sign_ids, d, segment_id, side in cands:
                 st = c.stretch(sid, sign_ids)
                 key = rules_key(st)
                 if key not in memo:
                     memo[key] = stays_allowed(st, t, driver, need)
                 mins = memo[key]
-                if mins is None or tuple(sign_ids) in seen:
+                if mins is None or (segment_id, side) in seen:
                     continue
-                seen.add(tuple(sign_ids))  # one stretch per run of the same signs
+                seen.add((segment_id, side))  # one answer per side of a block
                 found.append((sid, d, mins))
                 if len(found) >= NEARBY_LIMIT:
                     break
