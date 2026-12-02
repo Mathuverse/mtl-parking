@@ -108,3 +108,4 @@ details summary { cursor: pointer; font-weight: 600; font-size: 14px; min-height
 .facts dt { color: var(--mute); }
 .facts dd { margin: 0; }
 .legend i.dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #fff; }
+.askloc { display: grid; gap: 10px; } .askloc p { margin: 0; }

@@ -160,17 +160,45 @@ export default function MapPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [at, users.join(","), showPaid]);
 
-  const locate = () => {
-    if (!navigator.geolocation) { setError(t.locateFailed); return; }
+  // `quiet`: the automatic locate on open, which says nothing if it fails.
+  const locate = useCallback((quiet = false) => {
+    const fail = (msg: string) => { if (!quiet) setError(msg); };
+    if (!navigator.geolocation) { fail(t.locateFailed); return; }
     navigator.geolocation.getCurrentPosition(
       (p) => {
         const c: [number, number] = [p.coords.longitude, p.coords.latitude];
+        const [[w, s], [e, n]] = BOUNDS;
+        if (c[0] < w || c[0] > e || c[1] < s || c[1] > n) { fail(t.locateOutside); return; }
+        setError(null);
         mapRef.current?.flyTo({ center: c, zoom: 17 });
         void ask(c[0], c[1]);
       },
-      () => setError(t.locateFailed),
-      { enableHighAccuracy: true, timeout: 10_000 },
+      (err) => {
+        if (err.code !== err.PERMISSION_DENIED) fail(t.locateFailed);
+        else fail(window.self !== window.top ? t.locateEmbedded : t.locateDenied);
+      },
+      { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 },
     );
+  }, [ask, t]);
+
+  // On open: go straight to the visitor's position if they already allowed it for this site;
+  // otherwise ask them, with a card whose button brings up the browser's own permission prompt.
+  // Not in an embed (the portfolio blocks location there), not after "Not now" or a refusal.
+  const [askLocation, setAskLocation] = useState(false);
+  useEffect(() => {
+    if (!navigator.geolocation || window.self !== window.top) return;
+    const ask = () => { if (localStorage.getItem("locationAsked") !== "no") setAskLocation(true); };
+    if (!navigator.permissions?.query) { ask(); return; } // older Safari: no way to tell, so ask
+    navigator.permissions.query({ name: "geolocation" }).then((st) => {
+      if (st.state === "granted") locate(true);
+      else if (st.state === "prompt") ask();
+    }).catch(ask);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const answerAsk = (yes: boolean) => {
+    setAskLocation(false);
+    if (yes) locate();
+    else localStorage.setItem("locationAsked", "no");
   };
 
   const searchNearby = async () => {
@@ -238,7 +266,7 @@ export default function MapPage() {
           </ul>
         )}
         <div className="row">
-          <button className="btn" onClick={locate}>{t.locate}</button>
+          <button className="btn" onClick={() => locate()}>{t.locate}</button>
           <label className="inline">
             {t.forAtLeast}
             <select value={hours} onChange={(e) => setHours(Number(e.target.value))}>
@@ -254,6 +282,18 @@ export default function MapPage() {
           {error ? `${t.error}: ${error}` : !zoomOk ? t.zoomIn : busy ? t.loading : truncated ? t.truncated : t.tapHint}
         </p>
       </section>
+
+      {askLocation && !spot && !nearby && !paidPick && (
+        <aside className="panel glass askloc" aria-label={t.askLocationH}>
+          <h2 className="h">{t.askLocationH}</h2>
+          <p>{t.askLocationBody}</p>
+          <div className="row">
+            <button className="btn" onClick={() => answerAsk(true)}>{t.askLocationYes}</button>
+            <button className="btn ghost" onClick={() => answerAsk(false)}>{t.askLocationNo}</button>
+          </div>
+          <p className="note">{t.askLocationPrivacy}</p>
+        </aside>
+      )}
 
       {(spot || nearby || paidPick) && (
         <aside className="panel glass" aria-label={t.whereCanI}>

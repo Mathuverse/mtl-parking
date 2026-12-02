@@ -7,6 +7,7 @@ test("a click on a curb is answered, with its signs, quickly", async ({ page }) 
   const firstLayer = page.waitForResponse((r) => r.url().includes("/api/stretches") && r.ok());
   await page.goto("/");
   await firstLayer; // the curbs of the first view are drawn
+  await page.getByRole("button", { name: "Pas maintenant" }).click(); // the location question
   const box = (await page.locator(".map").boundingBox())!;
   const timings: number[] = [];
   for (const [dx, dy] of [[0, 0], [40, -30], [-60, 20], [80, 60], [-30, -70]]) {
