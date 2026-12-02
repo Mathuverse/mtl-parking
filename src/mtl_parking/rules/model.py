@@ -198,3 +198,31 @@ def canonical(label: dict[str, Any] | None) -> Any:
         label.get("vehicle"),
         label.get("side"),
     )
+
+
+def rule_from_label(label: dict[str, Any]) -> Rule:
+    """The inverse of :meth:`Rule.to_label`, for rules stored as JSON."""
+    schedules: list[Schedule] = []
+    for s in label.get("schedules", []):
+        days = frozenset(Day[d.upper()] for d in s["days"]) if "days" in s else None
+        windows = tuple(
+            Window(parse_hhmm(a) % MINUTES_PER_DAY, parse_hhmm(b)) for a, b in s.get("windows", [])
+        )
+        schedules.append(Schedule(days, windows))
+    season = None
+    if label.get("season"):
+        (m1, d1), (m2, d2) = (map(int, x.split("-")) for x in label["season"])
+        season = Season(MonthDay(m1, d1), MonthDay(m2, d2))
+    return Rule(
+        action=Action(label["action"]),
+        schedules=tuple(schedules),
+        season=season,
+        school_days=bool(label.get("school_days", False)),
+        max_minutes=label.get("max_minutes"),
+        exempt=frozenset(UserClass(c) for c in label.get("exempt", [])),
+        reserved_for=frozenset(UserClass(c) for c in label.get("reserved_for", [])),
+        permit_zone=label.get("permit_zone"),
+        paid=bool(label.get("paid", False)),
+        vehicle=Vehicle(label["vehicle"]) if label.get("vehicle") else None,
+        side=Side(label["side"]) if label.get("side") else None,
+    )
