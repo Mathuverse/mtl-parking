@@ -1,0 +1,2 @@
+# Test fixtures are byte-for-byte copies of published files (CRLF, Windows-1252): never convert.
+tests/fixtures/** -text

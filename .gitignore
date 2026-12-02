@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+# Secrets and local config
+.env
+# Raw downloads: ~100 MB, re-downloadable with `make load`
+data/
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+.claude/

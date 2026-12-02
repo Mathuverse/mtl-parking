@@ -1,0 +1,305 @@
+{
+ "type": "FeatureCollection",
+ "name": "geobase_mtl",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.74080484082164,
+      45.518959558860786
+     ],
+     [
+      -73.74087499736882,
+      45.51898934909444
+     ],
+     [
+      -73.74092676228376,
+      45.51902127717946
+     ],
+     [
+      -73.74188670722779,
+      45.519640108602225
+     ],
+     [
+      -73.74192613178887,
+      45.51966666894176
+     ]
+    ]
+   },
+   "properties": {
+    "ID_TRC": 1010001,
+    "DEB_GCH": 12320,
+    "FIN_GCH": 12340,
+    "ARR_GCH": "Ahuntsic-Cartierville",
+    "SENS_CIR": 0,
+    "CLASSE": 0,
+    "LIE_VOIE": null,
+    "TYP_VOIE": "avenue",
+    "DIR_VOIE": null,
+    "NOM_VOIE": "Adhémar-Mailhiot",
+    "DEB_DRT": 12323,
+    "FIN_DRT": 12335,
+    "ARR_DRT": "Ahuntsic-Cartierville",
+    "LIM_GCH": "Montréal",
+    "LIM_DRT": "Montréal",
+    "POSITION": 5,
+    "ODONYME": "Avenue Adhémar-Mailhiot "
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.70623530423325,
+      45.527646493721306
+     ],
+     [
+      -73.70629430924254,
+      45.52759778866121
+     ],
+     [
+      -73.7066906006261,
+      45.52727777851528
+     ],
+     [
+      -73.70671238591936,
+      45.52725785084725
+     ],
+     [
+      -73.7067274208916,
+      45.527240095005574
+     ],
+     [
+      -73.70673392212828,
+      45.52722766433297
+     ],
+     [
+      -73.70674081687976,
+      45.5272073134621
+     ],
+     [
+      -73.70674125317629,
+      45.52718220468139
+     ],
+     [
+      -73.70673739506634,
+      45.52716673285305
+     ],
+     [
+      -73.70673249273064,
+      45.52715450278576
+     ],
+     [
+      -73.70671879388978,
+      45.52713346931191
+     ],
+     [
+      -73.7067027913941,
+      45.527117659522766
+     ],
+     [
+      -73.70598918338321,
+      45.52665575670475
+     ],
+     [
+      -73.70594008055075,
+      45.526626507550006
+     ],
+     [
+      -73.70592368938513,
+      45.52661987761266
+     ],
+     [
+      -73.70588955127046,
+      45.52661129978933
+     ],
+     [
+      -73.70586238092204,
+      45.52660895270981
+     ],
+     [
+      -73.70582259798886,
+      45.526609440797735
+     ],
+     [
+      -73.7058045516517,
+      45.52661226303902
+     ],
+     [
+      -73.7057696380703,
+      45.526622764971755
+     ],
+     [
+      -73.70575540622154,
+      45.526629180141576
+     ],
+     [
+      -73.7057274845586,
+      45.52664578905009
+     ],
+     [
+      -73.70527461392626,
+      45.52694249950405
+     ],
+     [
+      -73.70521700121,
+      45.52699117432167
+     ]
+    ]
+   },
+   "properties": {
+    "ID_TRC": 1010004,
+    "DEB_GCH": 5530,
+    "FIN_GCH": 5570,
+    "ARR_GCH": "Ahuntsic-Cartierville",
+    "SENS_CIR": 0,
+    "CLASSE": 0,
+    "LIE_VOIE": null,
+    "TYP_VOIE": "place",
+    "DIR_VOIE": null,
+    "NOM_VOIE": "D'Aiguillon",
+    "DEB_DRT": 5475,
+    "FIN_DRT": 5625,
+    "ARR_DRT": "Ahuntsic-Cartierville",
+    "LIM_GCH": "Montréal",
+    "LIM_DRT": "Montréal",
+    "POSITION": 5,
+    "ODONYME": "Place D'Aiguillon "
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.73715005426241,
+      45.52446169319431
+     ],
+     [
+      -73.73721324929674,
+      45.524410073150115
+     ],
+     [
+      -73.73880840048504,
+      45.523137942696124
+     ],
+     [
+      -73.7388752626822,
+      45.523085116816716
+     ]
+    ]
+   },
+   "properties": {
+    "ID_TRC": 1010005,
+    "DEB_GCH": 7750,
+    "FIN_GCH": 7830,
+    "ARR_GCH": "Ahuntsic-Cartierville",
+    "SENS_CIR": 0,
+    "CLASSE": 0,
+    "LIE_VOIE": null,
+    "TYP_VOIE": "avenue",
+    "DIR_VOIE": null,
+    "NOM_VOIE": "Albert-LeSage",
+    "DEB_DRT": 7745,
+    "FIN_DRT": 7805,
+    "ARR_DRT": "Ahuntsic-Cartierville",
+    "LIM_GCH": "Montréal",
+    "LIM_DRT": "Montréal",
+    "POSITION": 5,
+    "ODONYME": "Avenue Albert-LeSage "
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.73586907660388,
+      45.52119085221807
+     ],
+     [
+      -73.73593332612234,
+      45.52123661183999
+     ],
+     [
+      -73.73653652691372,
+      45.52161423358999
+     ],
+     [
+      -73.73660761184273,
+      45.521658249632296
+     ]
+    ]
+   },
+   "properties": {
+    "ID_TRC": 1010006,
+    "DEB_GCH": 12200,
+    "FIN_GCH": 12238,
+    "ARR_GCH": "Ahuntsic-Cartierville",
+    "SENS_CIR": 0,
+    "CLASSE": 0,
+    "LIE_VOIE": null,
+    "TYP_VOIE": "avenue",
+    "DIR_VOIE": null,
+    "NOM_VOIE": "Albert-Prévost",
+    "DEB_DRT": 0,
+    "FIN_DRT": 0,
+    "ARR_DRT": "Ahuntsic-Cartierville",
+    "LIM_GCH": "Montréal",
+    "LIM_DRT": "Montréal",
+    "POSITION": 5,
+    "ODONYME": "Avenue Albert-Prévost "
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.73660761184273,
+      45.521658249632296
+     ],
+     [
+      -73.73667531053049,
+      45.521700609291365
+     ],
+     [
+      -73.7372594471114,
+      45.52206188802574
+     ],
+     [
+      -73.73733001307669,
+      45.522106347189386
+     ]
+    ]
+   },
+   "properties": {
+    "ID_TRC": 1010007,
+    "DEB_GCH": 12240,
+    "FIN_GCH": 12270,
+    "ARR_GCH": "Ahuntsic-Cartierville",
+    "SENS_CIR": 0,
+    "CLASSE": 0,
+    "LIE_VOIE": null,
+    "TYP_VOIE": "avenue",
+    "DIR_VOIE": null,
+    "NOM_VOIE": "Albert-Prévost",
+    "DEB_DRT": 0,
+    "FIN_DRT": 0,
+    "ARR_DRT": "Ahuntsic-Cartierville",
+    "LIM_GCH": "Montréal",
+    "LIM_DRT": "Montréal",
+    "POSITION": 5,
+    "ODONYME": "Avenue Albert-Prévost "
+   }
+  }
+ ]
+}

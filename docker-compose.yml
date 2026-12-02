@@ -1,0 +1,19 @@
+# Local development: `docker compose up -d db`, then `make load`.
+# Same Postgres 17 + PostGIS packages as the homelab's shared instance.
+name: mtl-parking
+services:
+  db:
+    build: ./docker/postgis
+    image: mtl-parking/postgis:17
+    environment:
+      POSTGRES_DB: parking
+      POSTGRES_USER: parking
+      POSTGRES_PASSWORD: parking
+    ports: ["127.0.0.1:5434:5432"]
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parking -d parking"]
+      interval: 2s
+      retries: 30
+volumes:
+  db:
