@@ -3,11 +3,15 @@
 Tap a curb in Montréal, pick a time, and get a clear answer for each side of the street, with the
 exact signs the answer came from. Built on the City of Montréal's open parking-sign data.
 
-> **Status: Phase 2 of 6.** The loader stages the open datasets into PostGIS, and the sign
-> parser reads 98.5% of live signs, with no error found on 107 held-out signs (95% interval
-> 96.5–100%): see [docs/parser-report.md](docs/parser-report.md). There is no map or API yet, so
-> there is nothing to try live.
-> See [docs/data-notes.md](docs/data-notes.md) for what the data contains.
+> **Status: Phase 3 of 6.** The loader stages the open datasets into PostGIS, parses 98.5% of
+> live signs (no error found on 107 held-out signs, 95% interval 96.5–100%:
+> [docs/parser-report.md](docs/parser-report.md)), and builds curb stretches that the evaluate
+> engine answers for any moment. Checked against the paid-parking agency's own per-space records,
+> 58.7% of paid spaces get exactly the same schedule of bans over two sample weeks, and 92.2% of
+> space-moments agree ([docs/phase3-report.md](docs/phase3-report.md) says where they differ).
+> There is no map or API yet, so there is nothing to try live.
+> See [docs/data-notes.md](docs/data-notes.md) for what the data contains and
+> [docs/data-gaps.md](docs/data-gaps.md) for what it is missing.
 
 **Posted signs on the street always take precedence. This is a demo, not legal advice.**
 
@@ -29,6 +33,14 @@ exact signs the answer came from. Built on the City of Montréal's open parking-
   tokenizer plus a Lark grammar ([ADR 3](docs/adr/0003-sign-parser-tokenizer-plus-lark.md)),
   tested on hand-labelled signs and with Hypothesis properties on the time logic.
   `make measure-parser` regenerates the numbers.
+- `mtl-parking-loader build`: snaps each sign pole to its street side, decodes the arrows and
+  cuts every curb into stretches with the signs that govern them
+  ([ADR 4](docs/adr/0004-from-poles-to-curb-stretches.md)); about 18 s for the whole city.
+- `mtl_parking.engine.evaluate(stretch, moment, driver)`: a pure function giving the verdict, how
+  long it holds and the next change, tested across DST changes, holidays and seasons
+  ([ADR 5](docs/adr/0005-evaluate-semantics.md)).
+- `make crosscheck`: compares the curb rules with the paid-parking agency's records
+  ([docs/paid-crosscheck.md](docs/paid-crosscheck.md)).
 
 ## Run locally
 
