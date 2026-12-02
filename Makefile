@@ -4,7 +4,7 @@ SHELL := /bin/bash
 HOMELAB ?= $(HOME)/homelab
 LOADER_IMAGE ?= mtl-parking-loader:local
 
-.PHONY: help db load stage measure check lint typecheck test test-unit loader-image homelab-load measure-parser build crosscheck web serve e2e measure-latency
+.PHONY: help db load stage measure check lint typecheck test test-unit loader-image homelab-load measure-parser build crosscheck web serve e2e measure-latency web-image
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -59,17 +59,13 @@ measure-latency: ## /api/spot latency against BASE (default http://localhost:800
 	uv run python scripts/measure_latency.py $(or $(BASE),http://localhost:8000) 500
 	uv run python scripts/measure_layers.py $(or $(BASE),http://localhost:8000) 100
 
+web-image: ## Build the web image (API + front end) for this machine
+	docker build -f docker/web.Dockerfile -t mtl-parking-web:dev .
+
 loader-image: ## Build the loader image for this machine
 	docker build -f docker/loader.Dockerfile -t $(LOADER_IMAGE) .
 
 # The homelab Postgres sits on an internal network with no route to the internet, so the files
 # are downloaded here first and the container only validates and stages them.
-homelab-load: loader-image ## Download here, then stage into the homelab's shared Postgres
-	uv run mtl-parking-loader download
-	docker run --rm --network homelab_demos --read-only --cap-drop ALL \
-	  --security-opt no-new-privileges:true --memory 1g --cpus 1 \
-	  -v "$(CURDIR)/data/raw:/data/raw:ro" \
-	  -v "$(HOMELAB)/secrets/pg_parking_password:/run/secrets/pg_parking_password:ro" \
-	  -e DATABASE_URL=postgresql://parking@postgres:5432/parking \
-	  -e DATABASE_PASSWORD_FILE=/run/secrets/pg_parking_password \
-	  $(LOADER_IMAGE) stage
+homelab-load: loader-image ## Download here, then stage + build into the homelab Postgres
+	scripts/homelab-load.sh $(LOADER_IMAGE)

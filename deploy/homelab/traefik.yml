@@ -1,0 +1,48 @@
+# Can I Park Here? MTL (github.com/Mathuverse/mtl-parking) behind Sablier. The weekly loader has no route.
+http:
+  routers:
+    parking-web:
+      rule: "Host(`parking.mathuverse.dev`) || Host(`parking.localhost`)"
+      entryPoints: [web]
+      middlewares: [parking-sablier, wake-retry]
+      service: parking-web
+
+    # /health uses the blocking strategy only, so the portfolio's wake-up polling
+    # gets a 200 once the app is really up (never the waiting page).
+    parking-health:
+      rule: "(Host(`parking.mathuverse.dev`) || Host(`parking.localhost`)) && Path(`/health`)"
+      priority: 1000
+      entryPoints: [web]
+      middlewares: [parking-sablier-blocking, wake-retry]
+      service: parking-web
+
+  middlewares:
+    # Auto mode: browser navigations get the waiting page, everything else (fetch, XHR, API clients) blocks.
+    parking-sablier:
+      plugin:
+        sablier:
+          sablierUrl: http://sablier:10000
+          group: parking
+          sessionDuration: 10m
+          dialTimeout: 2s
+          dynamic:
+            displayName: Stationner ici? MTL
+            refreshFrequency: 3s
+          blocking:
+            timeout: 90s
+
+    parking-sablier-blocking:
+      plugin:
+        sablier:
+          sablierUrl: http://sablier:10000
+          group: parking
+          sessionDuration: 10m
+          dialTimeout: 2s
+          blocking:
+            timeout: 90s
+
+  services:
+    parking-web:
+      loadBalancer:
+        servers:
+          - url: "http://parking-web:8080"

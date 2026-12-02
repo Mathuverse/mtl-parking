@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Weekly reload of the parking data into the homelab (scripts/homelab-load.sh).
+     Install: sed "s|__REPO__|$PWD|g; s|__HOME__|$HOME|g" deploy/launchd/dev.mathuverse.mtl-parking.load.plist \
+                > ~/Library/LaunchAgents/dev.mathuverse.mtl-parking.load.plist
+              launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.mathuverse.mtl-parking.load.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.mathuverse.mtl-parking.load</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__REPO__/scripts/homelab-load.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO__</string>
+  <!-- Sundays at 04:30, after the homelab backup (03:30). If the Mac was asleep, launchd runs
+       it at the next wake. The sign data changes a few times a month at most. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key><integer>0</integer>
+    <key>Hour</key><integer>4</integer>
+    <key>Minute</key><integer>30</integer>
+  </dict>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOMELAB</key><string>__HOME__/homelab</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__HOME__/homelab/logs/mtl-parking-load.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/homelab/logs/mtl-parking-load.log</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+</dict>
+</plist>

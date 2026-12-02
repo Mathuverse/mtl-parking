@@ -8,3 +8,9 @@ scripts
 **/__pycache__
 .pytest_cache
 .ruff_cache
+web/node_modules
+web/dist
+web/public/maplibre
+web/test-results
+web/playwright-report
+web/*.tsbuildinfo

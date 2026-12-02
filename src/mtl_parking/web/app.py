@@ -243,13 +243,34 @@ def _row(r: tuple[Any, ...]) -> Row:
 # --- app ------------------------------------------------------------------------------------------
 
 
+def client_key(request: Request) -> str:
+    """Rate-limit key. Behind the homelab's Cloudflare tunnel every request reaches the app from
+    Traefik, so the visitor's address is Cloudflare's ``CF-Connecting-IP`` (trusted only when
+    ``TRUST_CF_HEADER=1``: the app is then reachable through the tunnel alone). Never logged."""
+    if os.environ.get("TRUST_CF_HEADER") == "1":
+        cf = request.headers.get("cf-connecting-ip")
+        if cf:
+            return cf
+    return get_remote_address(request)
+
+
+def _log_to_stderr() -> None:
+    # uvicorn configures only its own loggers; without this the request log goes nowhere.
+    if not log.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+        log.addHandler(handler)
+        log.setLevel(logging.INFO)
+
+
 def create_app(settings: Settings | None = None, static_dir: Path | None = None) -> FastAPI:  # noqa: PLR0915
     settings = settings or load_settings()
+    _log_to_stderr()
     url, kwargs = conninfo(settings)
     pool = ConnectionPool(url, kwargs=kwargs, min_size=1, max_size=8, open=False)
     catalog = CatalogHolder()
     limiter = Limiter(
-        key_func=get_remote_address,
+        key_func=client_key,
         default_limits=[os.environ.get("RATE_LIMIT", "120/minute")],
         headers_enabled=True,
     )

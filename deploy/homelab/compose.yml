@@ -1,0 +1,42 @@
+# Can I Park Here? MTL (github.com/Mathuverse/mtl-parking) for ~/homelab/demos/parking/compose.yml.
+#   parking-web: API + map, asleep behind Sablier like every other demo (route: traefik.yml here,
+#                copied to ~/homelab/traefik/dynamic/parking.yml).
+#   The loader is not a service: scripts/homelab-load.sh runs it weekly from launchd, because the
+#   download needs the internet and the demos network has none.
+services:
+  parking-web:
+    image: ghcr.io/mathuverse/mtl-parking-web:main
+    container_name: parking-web            # Traefik routes to http://parking-web:8080
+    profiles: [demos]
+    restart: "no"                          # Sablier owns start/stop
+    labels:
+      sablier.enable: "true"
+      sablier.group: parking
+      dev.mathuverse.demo: "true"
+    networks: [demos]                      # no internet: OpenFreeMap tiles load in the visitor's browser
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      DATABASE_URL: postgresql://parking@postgres:5432/parking
+      DATABASE_PASSWORD_FILE: /run/secrets/pg_parking_password
+      CORS_ORIGINS: https://mathuverse.dev
+      FRAME_ANCESTORS: https://mathuverse.dev
+      TRUST_CF_HEADER: "1"                 # reachable only through the Cloudflare tunnel
+    secrets: [pg_parking_password]
+    healthcheck:                           # image HEALTHCHECK: GET /health (build loaded, DB answers)
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 45
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    deploy:
+      resources:
+        limits: { memory: 384M, cpus: "1.0" }   # 188 MiB measured after start (rules in memory)
+
+secrets:
+  pg_parking_password:
+    file: ./secrets/pg_parking_password
