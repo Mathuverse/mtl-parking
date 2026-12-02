@@ -4,7 +4,7 @@ SHELL := /bin/bash
 HOMELAB ?= $(HOME)/homelab
 LOADER_IMAGE ?= mtl-parking-loader:local
 
-.PHONY: help db load stage measure check lint typecheck test test-unit loader-image homelab-load measure-parser build crosscheck
+.PHONY: help db load stage measure check lint typecheck test test-unit loader-image homelab-load measure-parser build crosscheck web serve e2e measure-latency
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -45,6 +45,19 @@ test: ## All tests (integration tests need Docker)
 
 test-unit: ## Tests that need no Docker
 	uv run pytest -m "not integration"
+
+web: ## Build the front end into web/dist (served by the API)
+	cd web && npm ci && npm run build
+
+serve: ## API + built front end on http://localhost:8000 (local DB)
+	uv run uvicorn mtl_parking.web.app:app --port 8000
+
+e2e: ## Playwright against a running server with the full data (BASE_URL, default :8000)
+	cd web && npx playwright test
+
+measure-latency: ## /api/spot latency against BASE (default http://localhost:8000)
+	uv run python scripts/measure_latency.py $(or $(BASE),http://localhost:8000) 500
+	uv run python scripts/measure_layers.py $(or $(BASE),http://localhost:8000) 100
 
 loader-image: ## Build the loader image for this machine
 	docker build -f docker/loader.Dockerfile -t $(LOADER_IMAGE) .
