@@ -10,6 +10,7 @@ from pathlib import Path
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
+from psycopg.conninfo import make_conninfo
 
 from mtl_parking.config import Settings
 from mtl_parking.db.migrate import migrate
@@ -35,7 +36,7 @@ def built(db: psycopg.Connection, raw_dir: Path) -> psycopg.Connection:
 
 @pytest.fixture
 def client(built: psycopg.Connection, postgis_url: str) -> Iterator[TestClient]:
-    url = psycopg.conninfo.make_conninfo(postgis_url.replace("+psycopg2", ""), dbname="t")
+    url = make_conninfo(postgis_url.replace("+psycopg2", ""), dbname="t")
     app = create_app(Settings(url, None, Path("data/raw")), static_dir=Path("/nonexistent"))
     with TestClient(app) as c:
         yield c
@@ -71,7 +72,7 @@ def test_health_and_meta(client: TestClient) -> None:
 
 def test_health_is_503_before_any_build(db: psycopg.Connection, postgis_url: str) -> None:
     migrate(db)
-    url = psycopg.conninfo.make_conninfo(postgis_url.replace("+psycopg2", ""), dbname="t")
+    url = make_conninfo(postgis_url.replace("+psycopg2", ""), dbname="t")
     app = create_app(Settings(url, None, Path("data/raw")), static_dir=Path("/nonexistent"))
     with TestClient(app) as c:
         assert c.get("/health").status_code == 503

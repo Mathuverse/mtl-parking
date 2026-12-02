@@ -24,6 +24,7 @@ mtl-parking-loader = "mtl_parking.loader.cli:main"
 [dependency-groups]
 dev = [
     "httpx>=0.29.0",
+    "httpx2>=2.17.0",
     "hypothesis>=6.170.27",
     # numpy: only so pyright can resolve the literal types in Polars' signatures
     "numpy>=2.5.5",
