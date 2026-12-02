@@ -1,7 +1,8 @@
-"""Command line: ``mtl-parking-loader {download,validate,migrate,stage,all}``.
+"""Command line: ``mtl-parking-loader {download,validate,migrate,stage,build,all}``.
 
-``all`` is the one command that rebuilds staging from the portal: download, validate every file,
-apply migrations, then stage everything in one transaction.
+``all`` is the one command that rebuilds everything from the portal: download, validate every
+file, apply migrations, stage everything in one transaction, then build the serving tables
+(parsed rules, snapped poles, curb stretches) in another.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from pathlib import Path
 
 from mtl_parking.config import Settings, connect, load_settings
 from mtl_parking.db.migrate import migrate
+from mtl_parking.loader.build import build
 from mtl_parking.loader.download import download_all, read_manifest
 from mtl_parking.loader.sources import SOURCES
 from mtl_parking.loader.stage import stage
@@ -48,12 +50,29 @@ def _stage(settings: Settings, results: list[Validated]) -> int:
     with connect(settings, autocommit=True) as conn:
         run_id = stage(conn, results, read_manifest(settings.raw_dir))
     log.info("load run %d staged", run_id)
+    return _build(settings, run_id)
+
+
+def _build(settings: Settings, load_run_id: int | None = None) -> int:
+    with connect(settings, autocommit=True) as conn:
+        if load_run_id is None:
+            row = conn.execute(
+                "SELECT max(id) FROM meta.load_run WHERE status = 'staged'"
+            ).fetchone()
+            load_run_id = row[0] if row else None
+        if load_run_id is None:
+            log.error("nothing staged yet: run stage first")
+            return 1
+        run_id = build(conn, load_run_id)
+    log.info("build run %d done", run_id)
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="mtl-parking-loader", description=__doc__)
-    parser.add_argument("command", choices=["download", "validate", "migrate", "stage", "all"])
+    parser.add_argument(
+        "command", choices=["download", "validate", "migrate", "stage", "build", "all"]
+    )
     parser.add_argument("--raw-dir", type=Path, help="raw data folder (default: RAW_DATA_DIR)")
     parser.add_argument(
         "--no-min-rows", action="store_true", help="skip the truncated-file row floors (tests)"
@@ -81,6 +100,9 @@ def main(argv: list[str] | None = None) -> int:
         case "stage":
             _migrate(settings)
             code = _stage(settings, _validate_all(settings.raw_dir, check_min_rows=check))
+        case "build":
+            _migrate(settings)
+            code = _build(settings)
         case "all":
             download_all(settings.raw_dir)
             results = _validate_all(settings.raw_dir, check_min_rows=check)

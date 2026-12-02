@@ -10,6 +10,7 @@ import pytest
 from psycopg import sql
 
 from mtl_parking.db.migrate import available, migrate
+from mtl_parking.loader.build import build
 from mtl_parking.loader.sources import SOURCES
 from mtl_parking.loader.stage import stage
 from mtl_parking.loader.validate import Validated, validate
@@ -104,3 +105,24 @@ def test_invalid_files_are_never_staged(db: psycopg.Connection, tmp_path: Path) 
     with pytest.raises(ValueError, match="validation failed"):
         stage(db, [validate(SOURCES[0], tmp_path)])
     assert _count(db, "meta.load_run") == 0
+
+
+def test_build_fills_the_serving_tables(db: psycopg.Connection, raw_dir: Path) -> None:
+    migrate(db)
+    run = stage(db, _validated(raw_dir))
+    build_id = build(db, run)
+    live = _count(db, "staging.sign WHERE description_rep = 'Réel'")
+    assert _count(db, "serving.sign") == live
+    assert _count(db, "serving.pole") == _count(
+        db, "(SELECT DISTINCT poteau_id_pot FROM staging.sign WHERE description_rep = 'Réel') p"
+    )
+    assert _count(db, "serving.curb_stretch WHERE geom IS NULL") == 0
+    assert _count(db, "serving.curb_stretch") >= 2  # at least both curbs of one segment
+    row = db.execute(
+        "SELECT status, stats FROM meta.build_run WHERE id = %s", (build_id,)
+    ).fetchone()
+    assert row is not None and row[0] == "built"
+    assert row[1]["live_signs"] == live
+    # rebuilding replaces, never duplicates
+    build(db, run)
+    assert _count(db, "serving.sign") == live
