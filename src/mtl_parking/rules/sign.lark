@@ -1,0 +1,49 @@
+// Grammar of a Montréal parking-sign text, over the tokens from tokens.py.
+// The head says what the sign does; the clauses after it may come in any order, because the
+// city's texts put hours, days, seasons and exemptions in every possible order.
+
+start: no_parking | no_stopping | permission | paid | modifier
+
+no_parking: HEAD_P clause*
+no_stopping: HEAD_A clause*
+permission: P DURATION? clause*
+paid: PAID clause*
+modifier: PANONCEAU? lead clause*
+
+?lead: DURATION | window | day_spec | span | EXCEPT | RESERVE
+
+?clause: window
+       | day_spec
+       | span
+       | season
+       | ALWAYS
+       | EXCEPT
+       | RESERVE
+       | SEULEMENT
+       | CLASS
+       | ZONE
+       | SIDE
+       | VEHICLE
+       | SCHOOL
+       | AND
+       | DASH
+
+// 9H-17H, 9H A 17H, DE 6H A 10H, 18 @ 8H
+window: DE? TIME _to TIME
+
+// LUN A VEN, DU LUNDI AU VENDREDI, SAM-DIM, or a single day (lists are runs of single days)
+?day_spec: day_range | DAY
+day_range.2: DU? DAY _to DAY
+
+// 19H DIMANCHE A 19H MERCREDI, MAR 17H A MER 17H
+span: TIME DAY _to TIME DAY
+    | DAY TIME _to DAY TIME
+
+// 1 AVRIL AU 1 DEC, DU 15 AVRIL AU 15 NOV, 1ER AVRIL - 30 NOV, SEPT A JUIN
+season: DU? NUMBER MONTH _to NUMBER MONTH  -> date_season
+      | MONTH _to MONTH                    -> month_season
+
+_to: RANGE | DASH
+
+%declare HEAD_P HEAD_A P PAID PANONCEAU DURATION TIME DAY MONTH NUMBER RANGE DASH AND DU DE
+%declare ALWAYS EXCEPT RESERVE SEULEMENT CLASS ZONE SIDE VEHICLE SCHOOL MIN UNKNOWN

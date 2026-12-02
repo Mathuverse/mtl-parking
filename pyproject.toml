@@ -9,6 +9,7 @@ authors = [{ name = "Mathu" }]
 requires-python = ">=3.13"
 dependencies = [
     "httpx>=0.28",
+    "lark>=1.3.1",
     "polars>=1.30",
     "psycopg[binary]>=3.2",
 ]
@@ -18,6 +19,7 @@ mtl-parking-loader = "mtl_parking.loader.cli:main"
 
 [dependency-groups]
 dev = [
+    "hypothesis>=6.170.27",
     # numpy: only so pyright can resolve the literal types in Polars' signatures
     "numpy>=2.5.5",
     "pyright>=1.1.400",

@@ -34,7 +34,7 @@ QUOTAS = {
 MONTH = r"(JANV|FEV|MARS|AVR|MAI|JUIN|JUIL|AOU|SEPT|OCT|NOV|DEC|DÉC)"
 
 
-def stratum(text: str | None) -> str:
+def stratum(text: str | None) -> str:  # noqa: PLR0911 - one return per stratum
     t = (text or "").strip().upper()
     if re.match(r"^(\\+|/)A|^ARR[EÊ]T", t):
         return "no_stopping"
@@ -58,7 +58,7 @@ def main() -> None:
         pl.col("description_rpa").map_elements(stratum, return_dtype=pl.String).alias("stratum"),
         pl.col("nom_arrond").fill_null("(none)"),
     ).sort("panneau_id_pan")
-    rng = random.Random(SEED)
+    rng = random.Random(SEED)  # noqa: S311 - sampling, not security
     picked: list[dict[str, object]] = []
     for name, quota in QUOTAS.items():
         pool = signs.filter(pl.col("stratum") == name)
